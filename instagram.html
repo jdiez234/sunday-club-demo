@@ -118,6 +118,22 @@
 .sheet .ok b{font-size:44px;display:block}
 .sheet .ok p{font-size:16px;font-weight:700;margin-top:6px}
 .sheet .ok small{display:block;font-size:13px;color:#555;margin-top:6px;line-height:1.4}
+.hls{gap:8px!important;padding:8px 10px 12px!important}
+.hl{width:62px!important}.hl .c{width:58px!important;height:58px!important}
+.grid > button{aspect-ratio:1/1;overflow:hidden;padding:0;display:block}
+.post + .post{border-top:1px solid #efefef}
+.spoll,.sq{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);z-index:3;width:78%;background:#fff;color:#16213E;border-radius:16px;padding:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px;text-align:center}
+.spoll b,.sq b{font-size:17px;font-weight:800;line-height:1.2}
+.spoll button{position:relative;overflow:hidden;border:1.5px solid #dbdbdb;border-radius:10px;padding:10px 12px;font-weight:700;font-size:15px;display:flex;justify-content:space-between;color:#16213E;background:#fff}
+.spoll button i{position:absolute;inset:0 auto 0 0;background:#BFD8EE;z-index:0}
+.spoll button span,.spoll button em{position:relative;z-index:1;font-style:normal}
+.spoll button.mine{border-color:#16213E}
+.sq .ask{background:#f0f0f0;border-radius:10px;padding:10px;font-size:14px;color:#737373;font-weight:600}
+.sq .ans{background:#FBF3E6;border-radius:10px;padding:10px;font-size:14px;line-height:1.35;text-align:left}
+.sq .ans small{display:block;color:#2E7A4C;font-weight:700;margin-top:5px}
+.story .tile h3{font-size:38px}
+.pview-top{flex:none;display:flex;align-items:center;gap:12px;padding:4px 16px 8px;font-weight:700;font-size:16px}
+.story .tapz{z-index:2}
 .dim2{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:8}
 </style>
 </head>
@@ -126,7 +142,7 @@
   <section class="steps" aria-label="Schritte">
     <div class="kick">Demo 2 von 2 · Instagram (öffentlich)</div>
     <h1>Dasselbe Wochenende auf Instagram</h1>
-    <p class="lead">Instagram ist das Schaufenster: Hier sieht man, was im Club passiert – der Weg hinein führt über den Big Sunday.</p>
+    <p class="lead">Instagram ist das Schaufenster: Hier sieht man, was im Club passiert – der Weg hinein führt über den Big Sunday. Feed, Highlights und Profil-Kacheln sind frei antippbar.</p>
     <ol id="steplist"></ol>
     <div class="other"><a href="whatsapp.html">‹ WhatsApp-Demo</a><a href="index.html">Zur Map</a></div>
   </section>
@@ -141,17 +157,65 @@
 SC.header("instagram.html");
 const esc = SC.esc;
 
-/* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) */
+/* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) · Formate GD 5.3 (My First Sunday, Swiss Sunday Explained, Sunday in Pictures, Perspektivwechsel) */
+const tile = (cls, tk, h, p, extra) => `<div class="tile ${cls}"><span class="tk">${tk}</span><h3>${h}</h3>${extra||""}${p?`<p>${p}</p>`:""}</div>`;
+const photo = k => `<div class="tile photo">${SC.illus[k].replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}</div>`;
 const T = {
-  drop1:`<div class="tile red"><span class="tk">SUNDAY DROP #04 · SAT 18:00</span><h3>Tomorrow's on.</h3><p>1 Zmorge at Gallusplatz<br>2 Freudenberg at 13:00<br>3 Rain? Textile Museum</p></div>`,
-  drop2:`<div class="tile gold"><span class="tk">WORD OF THE WEEK</span><h3>Gipfeli</h3><span class="tk" style="margin-top:8px">[GIP-FE-LI]</span><span class="pill">Swiss German</span><p>Swiss croissant. On Sundays from 8 at the Bahnhof-Beck.</p></div>`,
-  drop3:`<div class="tile sky"><span class="tk">HOW TO JOIN</span><h3>Your way in: the Big Sunday.</h3><p>Members get the full Drop and the poll in our WhatsApp Community. New in St. Gallen? Come to the next Big Sunday – link in bio.</p></div>`,
-  olma:`<div class="tile sky"><span class="tk">BIG SUNDAY · SUN 11.10.</span><h3>Together to the OLMA</h3><p style="margin-top:12px;max-width:58%">Fun fair with rides and Magenbrot, then stroll through the halls and taste.</p><span class="art">${SC.illus.olma}</span></div>`,
-  pics:`<div class="tile photo">${SC.illus.zmorge}</div>`,
-  hosts:`<div class="tile cream"><span class="tk">SUNDAY AMBASSADORS</span><h3>Meet our Hosts</h3><span class="art">${SC.illus.group}</span></div>`
+  drop1: tile("red","SUNDAY DROP #04 · SAT 18:00","Tomorrow's on.","1 Zmorge at Gallusplatz<br>2 Freudenberg at 13:00<br>3 Rain? Textile Museum"),
+  drop2: tile("gold","WORD OF THE WEEK","Gipfeli","Swiss croissant. On Sundays from 8 at the Bahnhof-Beck.",`<span class="tk" style="margin-top:8px">[GIP-FE-LI]</span><span class="pill">Swiss German</span>`),
+  drop3: tile("sky","HOW TO JOIN","Your way in: the Big Sunday.","Members get the full Drop and the poll in our WhatsApp Community. New in St. Gallen? Come to the next Big Sunday – link in bio."),
+  olma: `<div class="tile sky"><span class="tk">BIG SUNDAY · SUN 11.10.</span><h3>Together to the OLMA</h3><p style="margin-top:12px;max-width:58%">Fun fair with rides and Magenbrot, then stroll through the halls and taste.</p><span class="art">${SC.illus.olma}</span></div>`,
+  pics: photo("zmorge"), pics2: photo("mountain"), pics3: photo("group"),
+  hosts: `<div class="tile cream"><span class="tk">SUNDAY AMBASSADORS</span><h3>Meet our Hosts</h3><p style="max-width:55%">Members who organise Big Sundays with the core team – and connect people.</p><span class="art">${SC.illus.group}</span></div>`,
+  first1: tile("cream","MY FIRST SUNDAY · SOFIA, ITALY","“I had lunch alone.”","In Milan, Sunday means a long lunch with the whole family. My first Sunday here, everything was closed and I ate alone."),
+  first2: tile("gold","MY FIRST SUNDAY · SOFIA, ITALY","“Now I bake Zopf.”","At the Big Sunday I met Lena. Now I host Zmorge for friends from five countries."),
+  exp1: tile("sky","SWISS SUNDAY EXPLAINED · 1/3","Why is everything closed?","Sunday is a rest day in Switzerland – Sonntagsruhe. Most shops stay closed."),
+  exp2: tile("gold","SWISS SUNDAY EXPLAINED · 2/3","Keep it quiet.","No glass recycling, no loud work. Locals spend Sunday in private – outdoors or with family."),
+  exp3: tile("red","SWISS SUNDAY EXPLAINED · 3/3","So what's open?","Shops at the main station, cafés, museums – and the hills around the city. Explained by Lena, Local from Appenzell."),
+  two1: tile("red","TWO SUNDAYS · MATEO, MADRID","Sunday = brunch and shopping.","“At home, Sunday is the day to go out.”"),
+  two2: tile("sky","TWO SUNDAYS · LENA, APPENZELL","Sunday = hiking and Zmorge.","“At home, Sunday is the quiet day outside.”")
 };
+const POSTS = {
+  drop: {loc:"St. Gallen", slides:["drop1","drop2","drop3"], when:()=>S.day==="Sat"?"Just now":"Yesterday",
+    cap:"Three ideas for tomorrow ☀️ Members: the poll is waiting in the WhatsApp Community. New in St. Gallen? Your way in is the next Big Sunday – link in bio."},
+  olma: {loc:"OLMA St. Gallen", slides:["olma"], when:()=>"2 days ago", link:true,
+    cap:"Next Big Sunday: together to the OLMA 🎡 Your way into the Sunday Club community."},
+  pics: {loc:"Gallusplatz", slides:["pics","pics2","pics3"], when:()=>"Sunday",
+    cap:"Sunday in Pictures 📷 12 people, 7 countries, one Zmorge – and a sunset on the Freudenberg. Posted with everyone's consent."},
+  first: {loc:"St. Gallen", slides:["first1","first2"], when:()=>"3 days ago",
+    cap:"My First Sunday 🇮🇹 Sofia on her first Sunday in St. Gallen – before and after. What was yours like? Tell us in three sentences 👇"},
+  explained: {loc:"St. Gallen", slides:["exp1","exp2","exp3"], when:()=>"5 days ago",
+    cap:"Swiss Sunday Explained 🇨🇭 Lena answers the question every newcomer asks. Save it for your first Sunday ⌑"},
+  two: {loc:"St. Gallen", slides:["two1","two2"], when:()=>"1 week ago",
+    cap:"Two Sundays, one city. Mateo and Lena on what Sunday means at home. How do you spend yours?"},
+  hosts: {loc:"St. Gallen", slides:["hosts"], when:()=>"2 weeks ago",
+    cap:"Meet our Hosts 👋 Members who organise Big Sundays with us. Say hi at the next Big Sunday!"}
+};
+const GRID = [["drop1","drop"],["drop2","drop"],["olma","olma"],["pics","pics"],["first1","first"],["exp1","explained"],["two1","two"],["hosts","hosts"],["drop3","drop"]];
+
+/* Highlights (GD 5.3: Pull über Highlights; Interaktion über Umfragen und Fragen in Stories, VL02 F65) */
+const STORY = {
+  explained: {n:"Swiss Sunday Explained", frames:[
+    {cls:"sky", tk:"SWISS SUNDAY EXPLAINED", h:"Why is everything closed on Sunday?", poll:{q:"Did this surprise you on your first Sunday?", o:["Yes! 😮","Not really"], pct:[81,19]}},
+    {cls:"gold", tk:"SONNTAGSRUHE", h:"Sunday is a rest day.", p:"Most shops close, streets are quiet, Locals spend the day in private – outdoors or with family."},
+    {cls:"red", tk:"WHAT'S OPEN", h:"Station shops, cafés, museums – and the hills.", p:"Explained by Lena, Local from Appenzell. Got a question? Ask in Q&A."}]},
+  first: {n:"My First Sunday", frames:[
+    {cls:"cream", tk:"MY FIRST SUNDAY · SOFIA, ITALY", h:"“Everything was closed.”", p:"In Milan, Sunday means lunch with the whole family. Here, I ate alone – until the Big Sunday."},
+    {img:"zmorge", cap:"Now: Zmorge with friends from five countries.", small:"SHARED WITH SOFIA'S CONSENT"},
+    {cls:"gold", tk:"YOUR TURN", h:"What was your first Sunday like?", ask:true}]},
+  hlpics: {n:"Sunday in Pictures", frames:[
+    {img:"zmorge", cap:"12 people, 7 countries, one Zmorge.", small:"SUNDAY IN PICTURES · WITH EVERYONE'S CONSENT"},
+    {img:"mountain", cap:"Sunset on the Freudenberg.", small:"COMMUNITY SUNDAY · ORGANISED BY MEMBERS"},
+    {img:"group", cap:"Big Sunday in the Welcome Week.", small:"SUNDAY CLUB · ST. GALLEN"}]},
+  join: {n:"How to Join", frames:[
+    {cls:"sky", tk:"HOW TO JOIN · 1/3", h:"Follow along.", p:"See what a Sunday with us looks like – no commitment."},
+    {cls:"gold", tk:"HOW TO JOIN · 2/3", h:"Register for a Big Sunday.", p:"Short form, then sign up via Eventfrog. For newcomers and Locals aged 18–35."},
+    {cls:"red", tk:"HOW TO JOIN · 3/3", h:"Meet us – scan the QR code.", p:"At the Big Sunday you meet the team in person and join our WhatsApp Community."}]}
+};
+const REPLY = "First Sunday: empty streets, everything closed. Now I plan my Sundays with Lena, Aiko and Jonas. 🌄";
+
 let S;
-function reset(){ S = {view:"feed", slide:0, liked:false, saved:false, story:null, frame:0, reacted:false, sheet:null, postTop:"drop", storyNew:false, time:"18:00", day:"Sat"}; }
+function reset(){ S = {view:"feed", ps:{}, lk:{}, sv:{}, post:null, story:null, frame:0, reacted:false, sheet:null, postTop:"drop", storyNew:false, time:"18:00", day:"Sat", spoll:null, replied:false}; }
 
 const STEPS = [
   { id:"drop", hint:"Blättere mit dem Pfeil durch den Drop-Post bis zur letzten Karte.", expect:"slide-end",
@@ -160,8 +224,8 @@ const STEPS = [
     others:"Auch Follower ohne Mitgliedschaft sehen die Tipps. Der Weg in die Community führt über den Big Sunday.",
     team:"Zeigt den Drop öffentlich als Schaufenster. Umfrage und Verabredung laufen privat in WhatsApp.",
     src:"Pitch S. 7, 8, 10 · GD 3.1, 3.3",
-    enter(){ S.view="feed"; S.postTop="drop"; S.slide=0; S.time="18:00"; },
-    async complete(live){ S.slide=2; } },
+    enter(){ S.view="feed"; S.postTop="drop"; S.ps.drop=0; S.time="18:00"; },
+    async complete(live){ S.ps.drop=2; } },
   { id:"profile", hint:"Öffne das Profil (Name über dem Post), dann das Highlight „Give & Take“ und tippe dich durch die drei Karten.", expect:"hl-give",
     doneText:"Jede Rolle gibt etwas und bekommt etwas – nachlesbar ohne Mitgliedschaft.",
     enter(){ S.time="18:10"; },
@@ -176,62 +240,90 @@ const STEPS = [
     async complete(live){ S.reacted=true; S.storyNew=false; if (live){ render(); await E.sleep(1200); } S.story=null; } },
   { id:"bigsunday", hint:"Tippe im Big-Sunday-Post auf den Link und melde dich an.", expect:"register",
     doneText:"Angemeldet – aktiv und freiwillig, wie bei jedem Big Sunday.",
-    enter(){ S.view="feed"; S.story=null; S.postTop="olma"; S.slide=0; S.sheet=null; S.time="12:30"; S.day="Wed"; },
-    async complete(live){ S.sheet="ok"; } }
+    enter(){ S.view="feed"; S.story=null; S.postTop="olma"; S.sheet=null; S.time="12:30"; S.day="Wed"; },
+    async complete(live){ S.sheet="ok"; } },
+  { id:"explained", extra:true, time:"Do 20:15", where:"Instagram · Highlight", title:"Swiss Sunday Explained",
+    member:"Mateo öffnet das Highlight und stimmt in der Story-Umfrage ab.",
+    others:"Auch Follower ohne Mitgliedschaft lernen mit: Wissen über Schweizer Sonntage ist frei zugänglich. Lena erklärt als Local.",
+    team:"Lässt Locals Rituale erklären (informatives Storytelling) und nutzt Umfragen in Stories für Interaktion.",
+    concepts:["storytelling","soc"], src:"GD 1.2, 5.3 · VL02 F49–52, F65", tags:[],
+    hint:"Öffne im Profil das Highlight „Swiss Sunday Explained“ und stimme in der Umfrage ab.", expect:"story-poll",
+    doneText:"Push, Pull, Interaktion: Das Highlight bleibt zum Nachschlagen, die Umfrage lädt zum Mitmachen ein.",
+    enter(){ S.view="profile"; S.story=null; S.sheet=null; S.time="20:15"; S.day="Thu"; S.spoll=null; },
+    async complete(live, sub){ if (sub===undefined){ S.spoll=0; if (live){ S.story="explained"; S.frame=0; } }
+      if (live){ render(); await E.sleep(900); } else S.story=null; } },
+  { id:"firstsunday", extra:true, time:"Do 21:00", where:"Instagram · Highlight", title:"„My First Sunday“",
+    member:"Mateo antwortet auf die Frage in der Story und erzählt in drei Sätzen seinen ersten Sonntag.",
+    others:"Andere Newcomer sehen: Allen ging es am Anfang gleich. Das senkt die Einstiegshürde.",
+    team:"Sammelt die Geschichten und macht mit Zustimmung den nächsten „My First Sunday“-Beitrag daraus – bewusst mit Mitgliedern aus vielen Ländern.",
+    concepts:["storytelling","ikea"], src:"GD 5.3 (emotionales Storytelling) · VL02 F65", tags:["wieder"],
+    hint:"Öffne das Highlight „My First Sunday“, tippe bis zur letzten Karte und sende die vorbereitete Antwort.", expect:"story-reply",
+    doneText:"Aus Mateos Antwort kann der nächste Beitrag werden – nur mit seiner Zustimmung.",
+    enter(){ S.view="profile"; S.story=null; S.sheet=null; S.time="21:00"; S.replied=false; },
+    async complete(live){ S.replied=true; if (live){ if (S.story!=="first"){ S.story="first"; S.frame=2; } render(); await E.sleep(900); } else S.story=null; } }
 ];
 
 /* ---------- Rendering ---------- */
 const scr = document.getElementById("screen");
 const status = () => `<div class="status" style="${S.story?"color:#fff;background:#000":""}"><span>${S.time}</span><span class="isl"></span><span class="ic">●●● <i></i></span></div>`;
 const navbar = `<div class="navbar"><span>⌂</span><span>⌕</span><span>⊕</span><span>▶︎</span><span class="me">M</span></div>`;
-function post(){
-  const cur = E.cur();
-  if (S.postTop==="olma") return `<div class="post"><div class="ph"><button class="av" data-go="profile">${SC.mark}</button><span><b>sundayclub.sg</b><span>OLMA St. Gallen</span></span><span class="dots">···</span></div>
-    <div class="car">${T.olma}</div>
-    <div class="acts"><button>♡</button><span>💬</span><span>➤</span><span class="bm">⌑</span></div>
+function post(id){
+  const P = POSTS[id], cur = E.cur(), live = !E.done, n = P.slides.length, i = Math.min(S.ps[id]||0, n-1);
+  const tapR = id==="drop" && cur.expect==="slide-end" && live, tapAv = id==="drop" && cur.expect==="hl-give" && S.view==="feed" && live;
+  const link = P.link ? ` <button data-link class="${cur.expect==="register"&&live?"tap":""}" style="color:#00376b;font-weight:700">🔗 Register here</button>` : "";
+  return `<div class="post"><div class="ph"><button class="av${tapAv?" tap":""}" data-go="profile">${SC.mark}</button><span><button data-go="profile" style="text-align:left"><b>sundayclub.sg</b></button><span>${P.loc}</span></span><span class="dots">···</span></div>
+    <div class="car"><div class="track" style="transform:translateX(-${i*100}%)">${P.slides.map(k=>`<div class="slide">${T[k]}</div>`).join("")}</div>
+      ${n>1?`<span class="cnt">${i+1}/${n}</span>`:""}
+      ${i>0?`<button class="arr l" data-slide="${id}:-1" aria-label="Zurück">‹</button>`:""}
+      ${i<n-1?`<button class="arr r${tapR?" tap":""}" data-slide="${id}:1" aria-label="Weiter">›</button>`:""}</div>
+    ${n>1?`<div class="dots2">${P.slides.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>`:""}
+    <div class="acts"><button data-like="${id}" class="${S.lk[id]?"liked":""}">${S.lk[id]?"♥":"♡"}</button><span>💬</span><span>➤</span><button class="bm" data-save="${id}">${S.sv[id]?"▮":"⌑"}</button></div>
     <div class="likes">Liked by lena.appenzell and others</div>
-    <div class="cap"><b>sundayclub.sg</b> Next Big Sunday: together to the OLMA 🎡 Your way into the Sunday Club community. <button data-link class="${cur.expect==="register"&&!E.done?"tap":""}" style="color:#00376b;font-weight:700">🔗 Register here</button></div>
-    <div class="when">2 days ago</div></div>`;
-  const slides=[T.drop1,T.drop2,T.drop3];
-  return `<div class="post"><div class="ph"><button class="av${cur.expect==="hl-give"&&S.view==="feed"&&!E.done?" tap":""}" data-go="profile">${SC.mark}</button><span><button data-go="profile" style="text-align:left"><b>sundayclub.sg</b></button><span>St. Gallen</span></span><span class="dots">···</span></div>
-    <div class="car"><div class="track" style="transform:translateX(-${S.slide*100}%)">${slides.map(s=>`<div class="slide">${s}</div>`).join("")}</div>
-      <span class="cnt">${S.slide+1}/3</span>
-      ${S.slide>0?`<button class="arr l" data-slide="-1" aria-label="Zurück">‹</button>`:""}
-      ${S.slide<2?`<button class="arr r${cur.expect==="slide-end"&&!E.done?" tap":""}" data-slide="1" aria-label="Weiter">›</button>`:""}</div>
-    <div class="dots2">${slides.map((_,i)=>`<i class="${i===S.slide?"on":""}"></i>`).join("")}</div>
-    <div class="acts"><button data-like class="${S.liked?"liked":""}">${S.liked?"♥":"♡"}</button><span>💬</span><span>➤</span><button class="bm" data-save>${S.saved?"▮":"⌑"}</button></div>
-    <div class="likes">Liked by lena.appenzell and others</div>
-    <div class="cap"><b>sundayclub.sg</b> Three ideas for tomorrow ☀️ Members: the poll is waiting in the WhatsApp Community. New in St. Gallen? Your way in is the next Big Sunday – link in bio.</div>
-    <div class="when">${S.day==="Sat"?"Just now":"Yesterday"}</div></div>`;
+    <div class="cap"><b>sundayclub.sg</b> ${P.cap}${link}</div>
+    <div class="when">${P.when()}</div></div>`;
 }
 function feed(){
   const cur = E.cur();
+  const order = S.postTop==="olma" ? ["olma","pics","drop","first","explained","two","hosts"] : ["drop","first","explained","two","hosts"];
   return `<div class="ig-top"><span class="logo">Instagram</span><span class="ics"><span>♡</span><span>✉︎</span></span></div>
    <div class="feed"><div class="stories">
      <div class="st"><span class="ring"><span style="background:#BFD8EE">M</span></span><small>Your story</small></div>
      <button class="st" data-story="pics"><span class="ring${S.storyNew?" new":""}${cur.expect==="story-react"&&!S.story&&!E.done?" tap":""}"><span>${SC.mark}</span></span><small>sundayclub.sg</small></button>
      <div class="st"><span class="ring"><span style="background:#F2B230">L</span></span><small>lena.appenzell</small></div>
      <div class="st"><span class="ring"><span style="background:#FBD9D6">A</span></span><small>aiko.sg</small></div></div>
-   ${post()}</div>${navbar}`;
+   ${order.map(post).join("")}</div>${navbar}`;
 }
+const HL = [["give","#F2B230","⇄","Give &amp; Take","hl-give"],["explained","#BFD8EE","🇨🇭","Swiss Sunday Explained","story-poll"],["first","#FBD9D6","1st","My First Sunday","story-reply"],["hlpics","#FBF3E6","📷","Sunday in Pictures",""],["join","#E8432E","→","How to Join",""]];
 function profile(){
   const cur = E.cur();
   return `<div class="ig-top"><button data-go="feed" style="font-size:26px">‹</button><span style="font-weight:700;font-size:16px">sundayclub.sg</span><span class="ics"><span>···</span></span></div>
   <div class="feed"><div class="prof"><div class="row1"><span class="bigav">${SC.mark}</span><span><span class="nm">Sunday Club St. Gallen</span><br><span style="font-size:13px;color:#737373">Community</span></span></div>
     <div class="bio">When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><button data-link style="color:#00376b;font-weight:600">🔗 Next Big Sunday – register</button></div>
     <div class="btns"><span>Following ⌄</span><span>Message</span></div></div>
-  <div class="hls">
-    <button class="hl${cur.expect==="hl-give"&&!E.done?" tap":""}" data-story="give"><span class="c"><span style="background:#F2B230">⇄</span></span>Give &amp; Take</button>
-    <div class="hl"><span class="c"><span style="background:#BFD8EE">🇨🇭</span></span>Swiss Sunday Explained</div>
-    <div class="hl"><span class="c"><span style="background:#FBD9D6">1st</span></span>My First Sunday</div>
-    <div class="hl"><span class="c"><span style="background:#FBF3E6">📷</span></span>Sunday in Pictures</div></div>
-  <div class="grid"><div>${T.drop1}</div><div>${T.drop2}</div><div>${T.olma}</div><div>${T.pics}</div><div>${T.hosts}</div><div>${T.drop3}</div></div></div>${navbar}`;
+  <div class="hls">${HL.map(([k,c,ic,n,ex])=>`<button class="hl${ex&&cur.expect===ex&&!E.done&&!S.story?" tap":""}" data-story="${k}"><span class="c"><span style="background:${c};${k==="join"?"color:#fff;":""}">${ic}</span></span>${n}</button>`).join("")}</div>
+  <div class="grid">${GRID.map(([t,p])=>`<button data-post="${p}" aria-label="Beitrag öffnen">${T[t]}</button>`).join("")}</div></div>${navbar}`;
+}
+function postView(){
+  return `<div class="pview-top"><button data-go="profile" style="font-size:26px">‹</button>Posts</div><div class="feed">${post(S.post)}</div>${navbar}`;
 }
 const GIVE = [
   ["Newcomer","#BFD8EE","Curiosity, perspectives, photos","Access, orientation, belonging"],
   ["Local Host","#F2B230","Insider tips, company on Sundays","International contacts, a new view of home"],
   ["Partner","#FBF3E6","A place, a discount or a programme","New guests and visibility"]
 ];
+const maxFrame = k => k==="give" ? 2 : k==="pics" ? 1 : STORY[k].frames.length-1;
+function frameHTML(f){
+  const cur = E.cur(), live = !E.done;
+  let h = f.img
+    ? `<div class="frame photo">${SC.illus[f.img].replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}</div><div class="cap2">${f.cap}<small>${f.small}</small></div>`
+    : `<div class="frame">${tile(f.cls+'" style="height:100%', f.tk, f.h, f.p)}</div>`;
+  if (f.poll){ const v = S.spoll;
+    h += `<div class="spoll"><b>${f.poll.q}</b>${f.poll.o.map((o,i)=>`<button data-spoll="${i}" class="${v===i?"mine":""}${v==null&&i===0&&cur.expect==="story-poll"&&live?" tap":""}">${v!=null?`<i style="width:${f.poll.pct[i]}%"></i>`:""}<span>${o}</span>${v!=null?`<em>${f.poll.pct[i]}%</em>`:""}</button>`).join("")}</div>`; }
+  if (f.ask) h += `<div class="sq"><b>Tell us in three sentences</b>${S.replied
+      ? `<div class="ans">${esc(REPLY)}<small>✓ Sent to sundayclub.sg</small></div>`
+      : `<button class="ask${cur.expect==="story-reply"&&live?" tap":""}" data-reply>Tap to reply: “${esc(REPLY.slice(0,38))}…”</button>`}</div>`;
+  return h;
+}
 function story(){
   const cur = E.cur();
   if (S.story==="give"){
@@ -241,6 +333,16 @@ function story(){
      <div class="body" style="background:${c};color:#16213E"><div class="frame"><div class="give"><span class="tk" style="font-family:'JetBrains Mono';font-size:12px;font-weight:600">GIVE &amp; TAKE ${S.frame+1}/3</span><h4>${n}</h4>
        <div class="g"><b>GIVES</b>${g}</div><div class="g"><b>GETS</b>${b}</div><div class="q">Everyone gives something, everyone gets something.</div></div></div>
        <button class="tapz l" data-frame="-1" aria-label="Zurück"></button><button class="tapz r" data-frame="1" aria-label="Weiter"></button><button data-frame="1" class="tap" style="position:absolute;right:14px;bottom:14px;background:#16213E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px">Weiter ›</button></div>
+     <div class="foot"><span class="in">Reply to sundayclub.sg…</span></div></div>`;
+  }
+  if (STORY[S.story]){
+    const st = STORY[S.story], f = st.frames[S.frame], last = S.frame===st.frames.length-1;
+    const nextTap = (cur.expect==="story-reply" && S.story==="first" && !last && !E.done) || (cur.expect==="story-poll" && S.spoll!=null && !last && false);
+    return `<div class="story"><div class="bars">${st.frames.map((_,i)=>`<i class="${i<=S.frame?"on":""}"></i>`).join("")}</div>
+     <div class="sh"><span class="av">${SC.mark}</span>sundayclub.sg · ${st.n}<button class="x" data-close>×</button></div>
+     <div class="body"><button class="tapz l" data-frame="-1" aria-label="Zurück"></button><button class="tapz r" data-frame="1" aria-label="Weiter"></button>${frameHTML(f)}
+       ${f.poll||f.ask?"":`<button data-frame="1" class="${nextTap?"tap":""}" style="position:absolute;right:14px;top:14px;z-index:3;background:#16213E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px">${last?"Schliessen":"Weiter ›"}</button>`}
+       ${f.poll&&S.spoll!=null?`<button data-frame="1" style="position:absolute;right:14px;top:14px;z-index:3;background:#16213E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px">Weiter ›</button>`:""}</div>
      <div class="foot"><span class="in">Reply to sundayclub.sg…</span></div></div>`;
   }
   const frames=[
@@ -264,15 +366,20 @@ function sheet(){
        <button class="go${cur.expect==="register"&&!E.done?" tap":""}" data-register>Register</button>`;
   return `<div class="dim2" data-closesheet></div><div class="sheet"><div class="grab"></div>${inner}</div>`;
 }
+let keepScroll = null;
 function render(){
   if (!E) return;
+  const old = scr.querySelector(".feed"), prevTop = old ? old.scrollTop : 0, prevView = S._v;
   let h = status();
-  if (S.view==="profile") h += profile(); else h += feed();
+  h += S.view==="profile" ? profile() : S.view==="post" ? postView() : feed();
   if (S.story) h += story();
   h += sheet();
   scr.innerHTML = h;
+  const f = scr.querySelector(".feed");
+  if (f && prevView===S.view+S.postTop) f.scrollTop = prevTop;
+  S._v = S.view+S.postTop;
   const t = scr.querySelector(".feed .tap");
-  if (t){ const f=t.closest(".feed"), tr=t.getBoundingClientRect(), fr=f.getBoundingClientRect(), k=fr.height/f.clientHeight||1;
+  if (t && !S.story && !S.sheet){ const tr=t.getBoundingClientRect(), fr=f.getBoundingClientRect(), k=fr.height/f.clientHeight||1;
     if (tr.bottom>fr.bottom || tr.top<fr.top) f.scrollTop += (tr.top-fr.top)/k - 120; }
 }
 
@@ -280,16 +387,21 @@ function render(){
 scr.addEventListener("click", e=>{
   const cur = E.cur(), t = e.target;
   const sl = t.closest("[data-slide]");
-  if (sl){ S.slide = Math.max(0, Math.min(2, S.slide + +sl.dataset.slide));
-    if (S.slide===2 && cur.expect==="slide-end" && !E.done) return E.act(); return render(); }
-  if (t.closest("[data-like]")){ S.liked=!S.liked; return render(); }
-  if (t.closest("[data-save]")){ S.saved=!S.saved; return render(); }
+  if (sl){ const [id,d] = sl.dataset.slide.split(":"), n = POSTS[id].slides.length;
+    S.ps[id] = Math.max(0, Math.min(n-1, (S.ps[id]||0) + +d));
+    if (id==="drop" && S.ps[id]===n-1 && cur.expect==="slide-end" && !E.done) return E.act(); return render(); }
+  const lk = t.closest("[data-like]"); if (lk){ S.lk[lk.dataset.like]=!S.lk[lk.dataset.like]; return render(); }
+  const sv = t.closest("[data-save]"); if (sv){ S.sv[sv.dataset.save]=!S.sv[sv.dataset.save]; return render(); }
   const go = t.closest("[data-go]"); if (go){ S.view = go.dataset.go; return render(); }
+  const pp = t.closest("[data-post]"); if (pp){ S.view="post"; S.post=pp.dataset.post; return render(); }
   const st = t.closest("[data-story]"); if (st){ S.story = st.dataset.story; S.frame = 0; return render(); }
   if (t.closest("[data-close]")){ S.story=null; return render(); }
+  const sp = t.closest("[data-spoll]");
+  if (sp){ S.spoll = +sp.dataset.spoll; if (cur.expect==="story-poll" && !E.done) return E.act(S.spoll); return render(); }
+  if (t.closest("[data-reply]")){ if (cur.expect==="story-reply" && !E.done) return E.act(); S.replied=true; return render(); }
   const fr = t.closest("[data-frame]");
-  if (fr){ const max = S.story==="give"?2:1, nf = S.frame + +fr.dataset.frame;
-    if (nf>max){ S.story=null; if (cur.expect==="hl-give" && !E.done){ S.story=null; return E.act("seen"); } return render(); }
+  if (fr){ const nf = S.frame + +fr.dataset.frame;
+    if (nf>maxFrame(S.story)){ const was=S.story; S.story=null; if (was==="give" && cur.expect==="hl-give" && !E.done) return E.act("seen"); return render(); }
     S.frame = Math.max(0,nf); return render(); }
   if (t.closest("[data-react]") && cur.expect==="story-react" && !E.done) return E.act();
   if (t.closest("[data-link]")){ S.sheet="form"; return render(); }
@@ -299,8 +411,8 @@ scr.addEventListener("click", e=>{
 
 reset();
 var E = null;
-E = SC.engine({ steps:STEPS, reset, render,
-  finale:"<b>Ein Anwendungsfall, zwei Kanäle.</b> WhatsApp ist der private Raum, in dem Members sich verabreden. Instagram zeigt öffentlich, was dabei entsteht – und führt neue Leute zum Big Sunday.",
+E = SC.engine({ steps:STEPS, reset, render, extraLabel:"Mehr auf Instagram",
+  finale:"<b>Ein Anwendungsfall, zwei Kanäle.</b> WhatsApp ist der private Raum, in dem Members sich verabreden. Instagram zeigt öffentlich, was dabei entsteht, erklärt die Schweiz und führt neue Leute zum Big Sunday.",
   lastLinks:`<a class="next" href="index.html" style="background:var(--red);color:var(--cream-2)">Zurück zur Map ›</a><a href="wochenende.html">Überblick</a>` });
 </script>
 </body>

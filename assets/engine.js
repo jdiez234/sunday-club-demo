@@ -11,11 +11,12 @@ SC.engine = function (cfg) {
     const st = cfg.steps[E.i], d = SC.step(st.id), last = E.i === cfg.steps.length - 1;
     list.innerHTML = cfg.steps.map((s, k) => {
       const dd = SC.step(s.id);
-      return `<li class="${k === E.i ? "cur" : k > E.i ? "later" : ""}"><button data-k="${k}">
+      const sep = s.extra && !(cfg.steps[k - 1] || {}).extra ? `<li class="sep">${esc(cfg.extraLabel || "Später")}</li>` : "";
+      return sep + `<li class="${k === E.i ? "cur" : k > E.i ? "later" : ""}"><button data-k="${k}">
         <span class="t">${esc(s.time || dd.time)}</span><span class="n">${esc(s.title || dd.title)}</span>
         <span class="ok">${k < E.i || (k === E.i && E.done) ? "✓" : ""}</span></button></li>`;
     }).join("");
-    list.querySelectorAll("button").forEach(b => b.addEventListener("click", () => go(+b.dataset.k)));
+    list.querySelectorAll("button[data-k]").forEach(b => b.addEventListener("click", () => go(+b.dataset.k)));
     const hint = st.hint ? `<div class="todo${E.done ? " done" : ""}"><span class="pulse"></span><span>${E.done ? esc(st.doneText || "Erledigt – weiter zum nächsten Schritt.") : "Im Telefon: " + esc(st.hint)}</span></div>` : "";
     ex.innerHTML = `<div class="where">${esc(st.time || d.time)} · ${esc(st.where || d.where)}</div>
       <h2>${esc(st.title || d.title)}</h2>

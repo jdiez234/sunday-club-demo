@@ -51,3 +51,5 @@ body.team .explain .row span{font-size:15px}
 @keyframes tapg{50%{outline-color:rgba(232,67,46,.25)}}
 .fin{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--ink);color:var(--cream);font-size:16px;line-height:1.4}
 .fin b{color:var(--gold)}
+
+.steps li.sep{font-family:var(--mono);font-size:11px;letter-spacing:.12em;font-weight:600;color:var(--red);text-transform:uppercase;padding:10px 12px 2px;border-top:1.5px dashed var(--line);margin-top:4px}

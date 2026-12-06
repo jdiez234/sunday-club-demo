@@ -263,7 +263,7 @@ SC.steps = [
     team: "Schliesst den Kreis: Das Investment von gestern wird der Trigger von morgen.",
     concepts: ["hook", "ikea"], src: "GD 6.5 · VL03 F53", tags: ["wieder"], demos: ["wa"] }
 ];
-SC.step = id => SC.steps.find(s => s.id === id);
+SC.step = id => SC.steps.find(s => s.id === id) || {};
 
 /* ---------- Erfolg: Zielwerte (Entscheidung 06.12.2026: recherchierte Zielwerte, Pilot-Semester St. Gallen) ----------
    Art: Q = aus unseren Unterlagen · B = an externem Benchmark ausgerichtet · S = begründete Setzung */
