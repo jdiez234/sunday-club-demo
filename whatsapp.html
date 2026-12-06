@@ -134,7 +134,7 @@ const PEOPLE = {
   aiko:{n:"Aiko",c:"#C0392B"}, sofia:{n:"Sofia",c:"#D35400"}, me:{n:"Mateo",c:"#000"}
 };
 const GROUPS = {
-  ann:{n:"Announcements",ic:"📣",sub:"Sunday Club St. Gallen · nur Admins posten"},
+  ann:{n:"Announcements",ic:"📣",sub:"Sunday Club St. Gallen · Team und Hosts posten"},
   plans:{n:"Sunday Plans",ic:"🗓️",sub:"Sunday Club St. Gallen · Members verabreden sich"},
   qa:{n:"Q&A",ic:"💬",sub:"Sunday Club St. Gallen · Fragen & Antworten"}
 };
@@ -162,14 +162,14 @@ function send(chat){
 }
 
 /* ---------- Inhalte (Pitch S. 5, 8 · GD 6.5; übersetzt ins Englische, Entscheidung 06.12.2026) ---------- */
-const DROP7 = `☀️ <b>SUNDAY DROP #07</b> · SAT 18:00
+const DROP7 = `☀️ <b>SUNDAY DROP #04</b> · SAT 18:00
 <b>Tomorrow's on.</b>
 1  Zmorge at Gallusplatz
 2  Freudenberg at 13:00
 3  Rain? Textile Museum
 
 🗣 Swiss German word of the week: <b>Gipfeli</b> [GIP-FE-LI] – Swiss croissant. On Sundays from 8 at the Bahnhof-Beck.`;
-const DROP8 = `☀️ <b>SUNDAY DROP #08</b> · SAT 18:00
+const DROP8 = `☀️ <b>SUNDAY DROP #05</b> · SAT 18:00
 1  Jass afternoon – learn the Swiss card game
 2  Walk around Drei Weieren
 3  <span class="hi">⭐ Tip from Mateo (Spain): Freudenberg – stay up there until sunset 🌅</span>
@@ -278,7 +278,7 @@ function render(){
       ${Object.entries(GROUPS).map(([g,G])=>{ const [pv,t]=last(g), u=S.unread[g];
         return `<button class="grow${u?" unr":""}${cur.expect==="open:"+g?" tap":""}" data-open="${g}"><span class="av gav">${G.ic}</span><span class="mid"><b>${G.n}<small>${esc(t||"")}</small></b><span class="pv"><span style="overflow:hidden;text-overflow:ellipsis">${esc(pv||"No messages yet")}</span>${u?`<span class="badge">${u}</span>`:""}</span></span></button>`;}).join("")}
       </div><div class="tabbar"><span><i>◎</i>Updates</span><span><i>☏</i>Calls</span><span class="on"><i>👥</i>Communities</span><span><i>💬</i>Chats</span></div>`;
-    if (S.banner) h += `<button class="banner" data-open="ann"><span class="ic">✆</span><span><b>Sunday Club · Announcements</b><span>Sunday Club Team: ☀️ SUNDAY DROP #07 – Tomorrow's on.</span></span></button>`;
+    if (S.banner) h += `<button class="banner" data-open="ann"><span class="ic">✆</span><span><b>Sunday Club · Announcements</b><span>Sunday Club Team: ☀️ SUNDAY DROP #04 – Tomorrow's on.</span></span></button>`;
   } else if (S.chat==="offline"){
     h += `<div class="offline"><div class="clock">10:00</div><div class="ill">${SC.illus.zmorge}</div>
       <b>Handy weg. Der Sonntag passiert offline.</b>
@@ -289,7 +289,7 @@ function render(){
     h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Zurück">‹</button><span class="av gav">${G.ic}</span><span><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></span></div>`;
     h += `<div class="chat" id="chat">${S.msgs[S.chat].map(m=>msgHTML(m,S.chat)).join("")}
       ${S.typing && S.typing.chat===S.chat ? `<div class="typing">${PEOPLE[S.typing.who].n} is typing<i></i><i></i><i></i></div>`:""}</div>`;
-    if (S.chat==="ann") h += `<div class="adminonly">Only community admins can send messages</div>`;
+    if (S.chat==="ann") h += `<div class="adminonly">Only admins and hosts can send messages</div>`;
     else {
       if (S.chips.length) h += `<div class="chips">${S.chips.map(c=>`<button class="chip${cur.expect==="chip:"+c.id?" tap":""}" data-chip="${c.id}">${esc(c.t)}</button>`).join("")}</div>`;
       h += `<div class="compose"><div class="in${S.draft?"":" ph"}">${S.draftImg?`<span class="att">${SC.illus[S.draftImg]}</span>`:""}${S.draft?esc(S.draft):"Message"}</div>
@@ -311,7 +311,9 @@ function render(){
   Object.values(S.msgs).flat().forEach(m=>m.id&&seen.add(m.id));
   const c = scr.querySelector("#chat");
   if (c){ c.style.scrollBehavior="auto"; c.scrollTop = c.scrollHeight;
-    const t = scr.querySelector(".chat .tap"); if (t && t.offsetTop < c.scrollTop) c.scrollTop = t.offsetTop - 60; }
+    const t = scr.querySelector(".chat .tap");
+    if (t){ const tr=t.getBoundingClientRect(), cr=c.getBoundingClientRect(), k=cr.height/c.clientHeight||1;
+      if (tr.top<cr.top || tr.bottom>cr.bottom) c.scrollTop += (tr.top-cr.top)/k - 70; } }
 }
 
 /* ---------- Bedienung im Telefon ---------- */
@@ -324,6 +326,7 @@ scr.addEventListener("click", e=>{
     S.chat = g; S.banner=false; if (g!=="home") S.unread[g]=0; return render(); }
   const opt = e.target.closest(".opt");
   if (opt){ const p = S.polls[opt.dataset.poll], i=+opt.dataset.i;
+    if (p.key==="drop7" && E.cur().id==="drop") return;
     if (p.multi){ p.mine = p.mine.includes(i) ? p.mine.filter(x=>x!==i) : [...p.mine,i]; } else p.mine=[i];
     if (E.cur().expect==="vote:"+p.key && !E.done) return E.act(i);
     return render(); }

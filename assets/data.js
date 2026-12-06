@@ -9,7 +9,7 @@ window.SC = {};
 /* ---------- Kurskonzepte ---------- */
 SC.concepts = {
   element:    { name: "Verbindendes Element", slide: "VL01 Aufbau F5", core: "Die Community braucht ein „something special“ (Feverbee): Man erfindet das Interesse nicht, man baut die Plattform dafür.", how: "Der Sonntag ist das Ritual, auf das alle Funktionen zurückgehen. Die Locals lieben ihren Sonntag schon, wir bauen die Brücke.", src: "Pitch S. 5 · GD 1.4" },
-  matrix:     { name: "Bedürfnis-Kommunikation-Information-Funktion-Matrix", slide: "VL02 F66–67", core: "Jedes Bedürfnis bekommt eine Kommunikationsform, eine Information und eine Funktion.", how: "Orientierung → Drop · Austausch → Sunday Plans · Zugehörigkeit → Big und Community Sunday · Inspiration → Instagram · Mitgestalten → eigene Tipps.", src: "Pitch S. 7 · GD 3.4" },
+  matrix:     { name: "Bedürfnis-Kommunikation-Information-Funktion-Matrix", slide: "VL02 F66–67", core: "Jedes Bedürfnis bekommt eine Kommunikationsform, eine Information und eine Funktion.", how: "Orientierung → Drop · Austausch → Sunday Plans · Zugehörigkeit → Big und Community Sunday · Inspiration → Instagram · Mitgestalten → eigene Tipps.", src: "Pitch S. 7 · GD 3.1, 4.1" },
   commdesign: { name: "Kommunikationsdesign: Messenger als Mischform", slide: "VL02 F29–30", core: "Synchrone und asynchrone Kommunikation; Messenger verbinden beides.", how: "Announcements: one-to-many und asynchron. Sunday Plans und Q&A: many-to-many, spontan oder zeitversetzt.", src: "Pitch S. 7 · GD 3.1" },
   lasswell:   { name: "Lasswell-Modell", slide: "VL02 F34–35", core: "Who says what in which channel to whom with what effect.", how: "Jeder Prozess ist modelliert, inklusive Rückweg: Frage → Antwort, Einladung → Zusage.", src: "GD 3.2" },
   roles:      { name: "Rollen und Membership Life Cycle", slide: "VL02 F13–15", core: "Rollen entstehen informell oder durch Auftrag und verändern sich im Lauf der Mitgliedschaft.", how: "Visitor → Member → Host → Alumni. Dazu informelle Rollen wie Welcomer, Local Expert, Connector und Initiator.", src: "Pitch S. 4 · GD 2.7" },
@@ -45,11 +45,11 @@ SC.nodes = {
     others: "Fotos und Erfahrungen der Members machen Lust aufs Mitmachen.",
     team: "Postet Drop-Teaser, Formate wie „Swiss Sunday Explained“ und den Link zur Big-Sunday-Anmeldung.",
     concepts: ["graph", "storytelling", "brand"], src: "Pitch S. 7, 8, 10 · GD 2.6, 3.1, 3.3",
-    lenses: ["team"], demo: "instagram.html#profile"
+    lenses: ["team"], demo: "instagram.html#drop"
   },
   big: {
     lane: "off", kicker: "1× IM MONAT", label: "Big Sunday", sub: "einziger Eingang: QR-Code",
-    what: "Ein grösseres Treffen, organisiert vom Kernteam mit einem lokalen Partner (z. B. OLMA). Wer neu ist, lernt das Team persönlich kennen und scannt vor Ort den QR-Code zur WhatsApp-Community.",
+    what: "Ein grösseres Treffen, organisiert vom Kernteam mit einem lokalen Partner (z. B. an der OLMA). Wer neu ist, lernt das Team persönlich kennen und scannt vor Ort den QR-Code zur WhatsApp-Community.",
     member: "Meldet sich vorher an (Mailchimp-Formular, dann Eventfrog) und kommt zum ersten Treffen.",
     others: "Members und Locals sind schon da – man sieht, dass andere zuerst „ins Wasser gesprungen“ sind.",
     team: "Plant mit einem Partner, begrüsst Neue persönlich, gibt den QR-Code frei. Zum Semesterstart in der Welcome Week.",
@@ -160,9 +160,8 @@ SC.lenses = {
       ["Zusage mit einem Klick, man sieht, wer kommt", "GD 6.5"],
       ["Variable Belohnung: jedes Mal neue Leute und Orte", "GD 6.5"],
       ["Investment: eigener Tipp erscheint mit Namen im nächsten Drop", "GD 6.5"],
-      ["Die Rolle wächst mit: Member → Host → Alumni", "Pitch S. 4 · GD 2.7"],
-      ["Nach langer Pause: persönliches „Wir vermissen dich“ vom Welcomer", "GD 2.7, 6.5"],
-      ["Sticker nur für Mitglieder, goldener „10 Sundays“-Sticker", "GD 6.4"]
+      ["Die Rolle wächst mit: Member → Host → Alumni; Sticker statt Rangliste", "Pitch S. 4 · GD 2.7, 6.4"],
+      ["Nach langer Pause: persönliches „Wir vermissen dich“ vom Welcomer", "GD 2.7, 6.5"]
     ]
   },
   team: {
@@ -206,7 +205,7 @@ SC.roles = {
   }
 };
 
-/* ---------- Mitgliederweg: ein Wochenende mit Drop #07 ---------- */
+/* ---------- Mitgliederweg: ein Wochenende mit Drop #04 ---------- */
 SC.steps = [
   { id: "drop", time: "Sa 18:00", ch: "wa", where: "WhatsApp · Announcements", title: "Der Sunday Drop kommt",
     member: "Mateo liest drei Tipps für morgen und das Wort der Woche.",

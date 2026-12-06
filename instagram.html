@@ -143,7 +143,7 @@ const esc = SC.esc;
 
 /* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) */
 const T = {
-  drop1:`<div class="tile red"><span class="tk">SUNDAY DROP #07 · SAT 18:00</span><h3>Tomorrow's on.</h3><p>1 Zmorge at Gallusplatz<br>2 Freudenberg at 13:00<br>3 Rain? Textile Museum</p></div>`,
+  drop1:`<div class="tile red"><span class="tk">SUNDAY DROP #04 · SAT 18:00</span><h3>Tomorrow's on.</h3><p>1 Zmorge at Gallusplatz<br>2 Freudenberg at 13:00<br>3 Rain? Textile Museum</p></div>`,
   drop2:`<div class="tile gold"><span class="tk">WORD OF THE WEEK</span><h3>Gipfeli</h3><span class="tk" style="margin-top:8px">[GIP-FE-LI]</span><span class="pill">Swiss German</span><p>Swiss croissant. On Sundays from 8 at the Bahnhof-Beck.</p></div>`,
   drop3:`<div class="tile sky"><span class="tk">HOW TO JOIN</span><h3>Your way in: the Big Sunday.</h3><p>Members get the full Drop and the poll in our WhatsApp Community. New in St. Gallen? Come to the next Big Sunday – link in bio.</p></div>`,
   olma:`<div class="tile sky"><span class="tk">BIG SUNDAY · SUN 11.10.</span><h3>Together to the OLMA</h3><p style="margin-top:12px;max-width:58%">Fun fair with rides and Magenbrot, then stroll through the halls and taste.</p><span class="art">${SC.illus.olma}</span></div>`,
@@ -218,7 +218,7 @@ function profile(){
   const cur = E.cur();
   return `<div class="ig-top"><button data-go="feed" style="font-size:26px">‹</button><span style="font-weight:700;font-size:16px">sundayclub.sg</span><span class="ics"><span>···</span></span></div>
   <div class="feed"><div class="prof"><div class="row1"><span class="bigav">${SC.mark}</span><span><span class="nm">Sunday Club St. Gallen</span><br><span style="font-size:13px;color:#737373">Community</span></span></div>
-    <div class="bio">When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><a>🔗 Next Big Sunday – register</a></div>
+    <div class="bio">When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><button data-link style="color:#00376b;font-weight:600">🔗 Next Big Sunday – register</button></div>
     <div class="btns"><span>Following ⌄</span><span>Message</span></div></div>
   <div class="hls">
     <button class="hl${cur.expect==="hl-give"&&!E.done?" tap":""}" data-story="give"><span class="c"><span style="background:#F2B230">⇄</span></span>Give &amp; Take</button>
@@ -271,6 +271,9 @@ function render(){
   if (S.story) h += story();
   h += sheet();
   scr.innerHTML = h;
+  const t = scr.querySelector(".feed .tap");
+  if (t){ const f=t.closest(".feed"), tr=t.getBoundingClientRect(), fr=f.getBoundingClientRect(), k=fr.height/f.clientHeight||1;
+    if (tr.bottom>fr.bottom || tr.top<fr.top) f.scrollTop += (tr.top-fr.top)/k - 120; }
 }
 
 /* ---------- Bedienung ---------- */
