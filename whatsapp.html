@@ -288,17 +288,17 @@ const STEPS = [
     enter(){ S.day="Saturday · one week later"; S.time="18:00"; S.chat="ann";
       add("ann",{from:"team", cc:["ikea"], text:DROP8, star:true}); },
     async complete(){} },
-  { id:"host", extra:true, time:"Mitte Nov.", where:"WhatsApp · Nachricht vom Core Team", title:"Einladung zum Co-Host",
+  { id:"host", extra:true, time:"Mitte Nov.", where:"WhatsApp · Nachricht vom Core Team", title:"Einladung zum Local Host",
     member:"Mateo war an drei Big Sundays und hat einen eigenen Community Sunday organisiert. Das Team fragt ihn persönlich, ob er mitorganisieren möchte.",
     others:"Keine Punkte, kein Ranking: Die Rolle wächst mit dem, was man beiträgt. Local Hosts sind Vorbilder für neue Members.",
     team:"Lädt zum Kennenlerngespräch ein und organisiert den ersten Big Sunday mit dem neuen Local Host. Nach dem ersten Community Sunday als Host: Sticker „Local Host“ vor allen am Big Sunday, Vorstellung im Highlight „Local Hosts“.",
     concepts:["roles","ikea"], src:"SA F19–20, F24 (Upgrade zum Local Host) · VL02 F13–15", tags:["wieder"],
     hint:"Öffne die Nachricht vom Team und tippe auf „Yes, let's talk!“.", expect:"chip:host", openHint:"dm",
-    doneText:"Nächster Schritt: Kennenlerngespräch, dann Co-Host mit dem Core Team.",
+    doneText:"Nächster Schritt: Kennenlerngespräch, dann der erste Big Sunday als Local Host mit dem Core Team.",
     enter(){ S.day="Mid-November"; S.time="12:15"; S.chat="home"; S.chips=[];
-      add("dm",{from:"team", cc:["roles"], text:"Hi Mateo 👋 You've been to three Big Sundays and organised your own Community Sunday – thank you! Would you like to co-host the next Big Sunday with us? We'd start with a short chat over coffee. No pressure 🙂"});
+      add("dm",{from:"team", cc:["roles"], text:"Hi Mateo 👋 You've been to three Big Sundays and organised your own Community Sunday – thank you! Would you like to become a Local Host and organise the next Big Sunday with us? We'd start with a short chat over coffee. No pressure 🙂"});
       S.chips=[{id:"host", t:"Yes, let's talk! 🙌"}];
-      S.banner = {g:"dm", t:"Sunday Club Team", x:"Hi Mateo 👋 Would you like to co-host the next Big Sunday with us?"}; },
+      S.banner = {g:"dm", t:"Sunday Club Team", x:"Hi Mateo 👋 Would you like to become a Local Host?"}; },
     async complete(live){ S.banner=null; S.chat="dm"; S.unread.dm=0; S.chips=[]; S.draft="Yes, let's talk! 🙌"; send("dm"); render();
       await say(live,"dm","team","Great! 🎉 We'll bring the event template and plan the next Big Sunday together. After that you can host on your own."); } },
   { id:"still", extra:true, time:"Semesterende", where:"WhatsApp · Announcements", title:"Noch in St. Gallen?",

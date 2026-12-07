@@ -68,9 +68,9 @@
           ["1 · Awareness (Pre-Launch)", "10 Locals aus dem Umfeld des Core Teams gewinnen, 20 Tipps vorproduzieren, Instagram aufbauen, Treffpunkt und Route festlegen, SHSG-Buddy-System und International Office als Multiplikatoren", "KP S. 16 · SA F25"],
           ["2 · Connect (Launch Sunday = erster Big Sunday)", "In der Welcome Week, 10:30–14:00: Treffpunkt unter der Uhr am Bahnhof, Spaziergang in Kleingruppen zu den Drei Weieren, Zmorge-Picknick mit Zopf, Vorstellung und QR-Code → WhatsApp-Community, Gruppenfoto. 40 Plätze über Eventfrog, 5 CHF für Welcome Drink und Snacks; noch ohne Partner, kostendeckend", "SA F25"],
           ["3 · Activate (erste Wochen)", "Erster Drop am folgenden Samstag; das Core Team stösst in den ersten vier Wochen die Sonntage selbst an, bis Members übernehmen. In Woche 2–4 lädt ein Local Host jedes neue Mitglied persönlich zu einem Community Sunday ein, damit niemand nach dem ersten Treffen wieder abspringt. Nach einem Monat der nächste Big Sunday", "KP S. 16 · SA F25 · Clement et al. 2019, S. 228"],
-          ["Ziel", "Jeden Sonntag mindestens ein Treffen ohne das Core Team", "SA F31"]]) +
+          ["Ziel", "Jeden Sonntag mindestens ein Treffen ohne das Core Team", "SA F30–31"]]) +
         `<p class="what" style="font-size:15px;margin-top:12px">Gegen den Pinguin-Effekt (niemand springt zuerst) sind beim Launch Freunde und Bekannte des Teams als erste Locals dabei. <span class="src">SA F25 · Clement 2019</span></p>
-        <p class="src">Jeder Big Sunday, auch der Launch Sunday, kostet 5 CHF für Welcome Drink und Snacks (SA F25). Der Beitritt zur Community bleibt gratis.</p>`,
+        <p class="src">Jeder Big Sunday hat einen kleinen, kostendeckenden Beitrag je nach Programm – am Launch Sunday 5 CHF für Welcome Drink und Snacks (SA F25). Der Beitritt zur Community bleibt gratis.</p>`,
       concepts: ["mass", "proof"]
     },
     technik: {
@@ -126,19 +126,19 @@
           ["Zuhören → Übersetzen → innert 24 h zurückmelden → Wirkung prüfen", "SA F27 · VL02 F17"],
           ["Empowerment: Strukturgeber, Vorbild, offenes Ohr – und Raum geben, wenn es läuft", "SA F27"],
           ["Aufwand: ein Drop pro Woche, ein Big Sunday pro Monat, dazu Moderation und Koordination", "SA F27"],
-          ["Langfristig gehen Aufgaben vom Core Team auf Local Hosts über", "SA F31"]]),
+          ["Langfristig gehen Aufgaben vom Core Team auf Local Hosts über", "SA F32"]]),
       concepts: ["moderation", "roles"]
     },
     finanzen: {
       t: "Marketing & Finanzierung", k: "Kommerzialisierung", q: "VL04.3 F15, F19",
-      html: () => `<p class="what">Sunday Club ist non-profit: Der Beitritt bleibt gratis, Big Sundays kosten kostendeckend 5 CHF, und es gibt nie Werbung im Chat.</p>` +
+      html: () => `<p class="what">Sunday Club ist non-profit: Der Beitritt bleibt gratis, Big Sundays haben einen kleinen, kostendeckenden Beitrag je Event (z. B. 5 CHF), und es gibt nie Werbung im Chat.</p>` +
         tbl(["Weg", "Sunday Club", "Eignung"], [
-          ["Veranstaltungen", "Jeder Big Sunday kostet 5 CHF über Eventfrog, kostendeckend für Welcome Drink und Snacks (z. B. Launch Sunday: 40 × 5 CHF = 200 CHF für Zopf, Getränke, Snacks). Der kleine Beitrag senkt No-Shows: Median 17 % bei bezahlten, 28 % bei Gratis-Events (Malinsky/PheedLoop 2026)", "passt"],
+          ["Veranstaltungen", "Kleiner, kostendeckender Beitrag je Big Sunday über Eventfrog, abhängig vom Programm (z. B. Launch Sunday: 40 × 5 CHF = 200 CHF für Zopf, Getränke, Snacks). Der Beitrag senkt No-Shows: Median 17 % bei bezahlten, 28 % bei Gratis-Events (Malinsky/PheedLoop 2026)", "passt"],
           ["Sponsoring", "Lokale Partner tragen Sachleistungen bei: Ort, Rabatt oder Programm für einen Big Sunday", "ergänzend"],
           ["Eigene Produkte, Lizenz", "Sticker und Tote Bag zum Selbstkostenpreis; das Format für weitere Schweizer Städte", "am Rand"],
           ["Mitgliedschaft", "Bewusst kein Mitgliederbeitrag", "nicht vorgesehen"],
           ["Affiliate, Crowdfunding, Werbung", "Zu wenig Volumen, schadet dem Vertrauen", "nicht vorgesehen"]]) +
-        `<p class="src" style="margin:6px 0 0">Quelle: SA F29, F37</p><h3 class="bh">Marketing</h3>` + ul([
+        `<p class="src" style="margin:6px 0 0">Quelle: SA F29</p><h3 class="bh">Marketing</h3>` + ul([
           ["Owned: Instagram, WhatsApp, Drop · Shared: Fotos und Empfehlungen der Members · Earned: SHSG-Buddy-System, International Office · Paid: bewusst keine", "SA F29"],
           ["Local Hosts, Locals und Alumni als glaubwürdige Meinungsführer (Two-Step-Flow)", "SA F29"],
           ["Partnerangebote werden gekennzeichnet", "SA F13"]]),
@@ -151,11 +151,11 @@
           `<tr><td class="f">${esc(n)} <span class="art art-${a}">${a === "Q" ? "Unterlagen" : a === "B" ? "Benchmark" : "Setzung"}</span></td><td><b>${esc(z)}</b></td><td>${esc(h)}</td><td>${esc(m)}</td></tr>`).join("")}</tbody></table>
         <p class="src" style="margin-top:6px">Zielwerte recherchiert und gesetzt; prüfen nach dem ersten Semester (SMART, Zerres 2020; Nudge-Kreislauf SA F11). Benchmarks: ${SC.kpiLinks.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>
         <h3 class="bh">Wenn Members eigene Gruppen bilden</h3>
-        <p class="what" style="font-size:15px">Das ist das Ziel, kein Verlust: Treffen ohne Core Team sind der Nordstern . Verbunden mit dem Club bleiben sie über bestehende Hebel: monatlicher Big Sunday, Bring a Buddy, Einladung zur Local-Host-Rolle, persönliches „Wir vermissen dich“. <span class="src">SA F11, F19–20, F24, F28–29</span></p>
+        <p class="what" style="font-size:15px">Das ist das Ziel, kein Verlust: Treffen ohne Core Team sind der Nordstern. Verbunden mit dem Club bleiben sie über bestehende Hebel: monatlicher Big Sunday, Bring a Buddy, Einladung zur Local-Host-Rolle, persönliches „Wir vermissen dich“. <span class="src">SA F11, F19–20, F24, F28–29</span></p>
         <h3 class="bh">Dauerhaft tragen drei Dinge</h3>` + ul([
-          ["Jedes Semester eine neue Kohorte internationaler Studierender", "SA F31"],
-          ["Verantwortung geht vom Core Team auf Local Hosts über", "SA F31"],
-          ["Das bewährte Format geht in weitere Schweizer Städte", "SA F31 · KP S. 17"]]),
+          ["Jedes Semester eine neue Kohorte internationaler Studierender", "SA F32"],
+          ["Verantwortung geht vom Core Team auf Local Hosts über", "SA F32"],
+          ["Das bewährte Format geht in weitere Schweizer Städte", "SA F32 · KP S. 17"]]),
       concepts: ["jansen", "hook", "ethics"]
     }
   };

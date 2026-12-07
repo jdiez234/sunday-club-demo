@@ -9,7 +9,7 @@ window.SC = {};
 /* ---------- Kurskonzepte ---------- */
 SC.concepts = {
   element:    { name: "Verbindendes Element", slide: "VL01 Aufbau F5", core: "Die Community braucht ein „something special“ (Feverbee): Man erfindet das Interesse nicht, man baut die Plattform dafür.", how: "Der Sonntag ist das Ritual, auf das alle Funktionen zurückgehen. Die Locals lieben ihren Sonntag schon, wir bauen die Brücke.", src: "SA F11" },
-  matrix:     { name: "Bedürfnis-Kommunikation-Information-Funktion-Matrix", slide: "VL02 F66–67", core: "Jedes Bedürfnis bekommt eine Kommunikationsform, eine Information und eine Funktion.", how: "Orientierung → Drop · Austausch → Sunday Plans · Zugehörigkeit → Big und Community Sunday · Inspiration → Instagram · Mitgestalten → eigene Tipps.", src: "SA F17–18" },
+  matrix:     { name: "Bedürfnis-Kommunikation-Information-Funktion-Matrix", slide: "VL02 F66–67", core: "Jedes Bedürfnis bekommt eine Kommunikationsform, eine Information und eine Funktion.", how: "Orientierung → Drop · Austausch → Sunday Plans · Zugehörigkeit → Big und Community Sunday · Inspiration → Instagram · Mitgestalten → eigene Tipps.", src: "SA F15" },
   commdesign: { name: "Kommunikationsdesign: Messenger als Mischform", slide: "VL02 F29–30", core: "Synchrone und asynchrone Kommunikation; Messenger verbinden beides.", how: "Announcements: one-to-many und asynchron. Sunday Plans und Q&A: many-to-many, spontan oder zeitversetzt.", src: "SA F18" },
   lasswell:   { name: "Lasswell-Modell", slide: "VL02 F34–35", core: "Who says what in which channel to whom with what effect.", how: "Jeder Prozess ist modelliert, inklusive Rückweg: Frage → Antwort, Einladung → Zusage.", src: "SA F16" },
   roles:      { name: "Rollen und Membership Life Cycle", slide: "VL02 F13–15", core: "Rollen entstehen informell oder durch Auftrag und verändern sich im Lauf der Mitgliedschaft.", how: "Visitor → Member → Local Host → Alumni. Dazu informelle Rollen wie Welcomer, Local Expert, Connector und Initiator.", src: "SA F19–20, F24" },
@@ -148,7 +148,7 @@ SC.nodes = {
   },
   host: {
     lane: "off", kicker: "WEITERGEBEN", label: "Local Host werden", sub: "Verantwortung wächst",
-    what: "Wer bleibt, kann Local Host werden: mindestens 3 Big Sundays, mindestens 1 selbst organisierter Community Sunday, respektvolles Verhalten, Gespräch mit dem Team, dann Co-Host.",
+    what: "Wer bleibt, kann Local Host werden: mindestens 3 Big Sundays, mindestens 1 selbst organisierter Community Sunday, respektvolles Verhalten und ein Gespräch mit dem Core Team.",
     member: "Organisiert mit, begrüsst Neue, vernetzt.",
     others: "Neue haben ein Vorbild, das ihnen ähnlich ist.",
     team: "Erkennt verlässliche Members, unterstützt mit Eventvorlage, führt in die Rolle ein. Nach dem ersten Community Sunday als Local Host: Sticker „Local Host“, vor allen überreicht am nächsten Big Sunday, und Vorstellung im Instagram-Highlight „Local Hosts“.",
@@ -195,7 +195,7 @@ SC.lenses = {
     title: "Was unser Team beiträgt",
     lead: "Das Team stösst an und gibt Raum, sobald Members übernehmen.",
     items: [
-      ["Ein Drop pro Woche und ein Big Sunday pro Monat mit Partner", "Konzept"],
+      ["Ein Drop pro Woche und ein Big Sunday pro Monat mit Partner", "SA F11, F26"],
       ["Neue persönlich kennenlernen, QR-Code freigeben, begrüssen", "SA F27–28"],
       ["Moderieren nach Bedarf: helfen, wenn eine Frage offen bleibt", "SA F27"],
       ["Member-Tipps aufnehmen, Fotos nur mit Einverständnis teilen", "SA F11, F28"],
@@ -217,7 +217,7 @@ SC.roles = {
     ], src: "SA F10"
   },
   local: {
-    name: "Local Host", gives: "Insider-Tipps, begleitet Sonntage", gets: "internationale Kontakte, neuer Blick auf die Heimat, Local-Host-Sticker",
+    name: "Locals", gives: "Insider-Tipps, begleitet Sonntage", gets: "internationale Kontakte, neuer Blick auf die Heimat; als Local Host den Sticker",
     who: "Lokale Studierende und junge Berufstätige",
     personas: [
       ["Lena, 23 · Appenzell · Local", "„Ich will meine Heimat zeigen und dabei selbst internationaler werden.“", "SA F10"]
@@ -298,9 +298,9 @@ SC.kpis = [
   ["Nordstern: Selbstorganisation", "Ab Woche 5 an jedem Sonntag ≥ 1 Community Sunday ohne Core Team", "KP S. 16: Das Team initiiert die ersten vier Wochen", "Zählung in Sunday Plans", "Q"],
   ["Mitglieder", "80–100 Members bis Ende des ersten Semesters", "20–25 % (Rogers 2003, zit. in Clement et al. 2019, S. 221) von rund 400 erreichbaren Interessierten: 350 Incomings × 62 % mit Mühe, lokale Freunde zu finden (InterNations 2024) ≈ 220 + rund 200 HSG-Buddys als Locals (Universität St. Gallen 2025) ≈ 420", "Mitglieder der WhatsApp-Community", "Q"],
   ["Harter Kern beim Start", "10 Locals aus dem Umfeld des Core Teams vor dem Launch; 18–23 aktive Members im Semester", "KP S. 16; bis zu 23 % Creatoren in Communitys unter 5’000 Mitgliedern (Higher Logic 2020)", "Local-Host-Liste, Aktivität in den Gruppen", "Q"],
-  ["Erstfragen beantwortet", "≥ 90 % innert 24 h, Median unter 18 h", "Beantwortete Erstbeiträge erhöhen Wiederkehr von 44 auf 56 % (Joyce & Kraut, Gastvortrag Jansen F8); FeverBee: Beteiligung sinkt deutlich, wenn die erste Antwort länger als ca. 18 h dauert", "Monatliche Stichprobe im Q&A", "B"],
+  ["Erstfragen beantwortet", "≥ 90 % innert 24 h", "Beantwortete Erstbeiträge erhöhen Wiederkehr von 44 auf 56 % (Joyce & Kraut, Gastvortrag Jansen F8); FeverBee: Beteiligung sinkt deutlich, wenn die erste Antwort länger als ca. 18 h dauert", "Monatliche Stichprobe im Q&A", "B"],
   ["Antworten von Mensch zu Mensch", "≥ 70 % der Antworten im Q&A kommen von Members, nicht vom Core Team", "Circle nennt 60–80 % Member-Beiträge als Richtwert, ≥ 70 % ist unser Zielwert; Jansen F11: Antworten von Mensch zu Mensch messen", "Stichprobe im Q&A", "B"],
-  ["Erscheinen nach Anmeldung", "≥ 75 % der Big-Sunday-Anmeldungen erscheinen", "Big Sundays kosten 5 CHF; Median No-Show: 17 % bei bezahlten, 28 % bei Gratis-Events, ca. 37 % bei kleinen Gratis-Events mit 10–49 Personen (Malinsky/PheedLoop 2026, 1’070 Events)", "Eventfrog-Anmeldung vs. Anwesenheit", "B"],
+  ["Erscheinen nach Anmeldung", "≥ 75 % der Big-Sunday-Anmeldungen erscheinen", "Kleiner kostendeckender Beitrag je Event (z. B. 5 CHF); Median No-Show: 17 % bei bezahlten, 28 % bei Gratis-Events, ca. 37 % bei kleinen Gratis-Events mit 10–49 Personen (Malinsky/PheedLoop 2026, 1’070 Events)", "Eventfrog-Anmeldung vs. Anwesenheit", "B"],
   ["Wiederkehr", "≥ 40 % der Erstbesuchenden kommen im selben Semester zu einem weiteren Big Sunday", "Im Schnitt kehren nur rund 30 % des Event-Publikums zurück (Freeman, zit. in Hardcastle 2026, PCMA); als Community bewusst darüber", "Eventfrog-Anmeldungen", "B"],
   ["Aktive Members", "≥ 40 % der Members pro Monat mit mindestens einer Aktion (Umfrage, Reaktion, Nachricht)", "Richtwert 40–60 % für Gruppen mit 100–500 Mitgliedern (Community Manager Guide)", "WhatsApp-Umfragen und Gruppenverlauf", "B"],
   ["Neue Local Hosts", "≥ 2 neue Local Hosts aus den eigenen Reihen pro Semester", "Local-Host-Kriterien (3 Big Sundays + 1 eigener Sonntag) sind bei monatlichen Big Sundays im Semester erreichbar (SA F19–20, F24)", "Local-Host-Liste", "S"],
@@ -310,7 +310,7 @@ SC.kpiLinks = [
   ["FeverBee: 18-hour rule", "https://www.feverbee.com/?p=27148"],
   ["PheedLoop Event Data Lab #05 (No-Show-Raten)", "https://pheedloop.com/blog/event-data-lab-report-5"],
   ["PCMA: Retention Is the Real Growth Strategy", "https://www.pcma.org/retention-is-real-growth-strategy/"],
-  ["Circle: Community analytics", "https://circle.so/fr/blog/community-analytics"],
+  ["Circle: Community analytics", "https://circle.so/blog/community-analytics"],
   ["Community Manager Guide: active member rate", "https://thecommunitymanagerguide.substack.com/p/the-numbers-that-actually-tell-your"]
 ];
 
