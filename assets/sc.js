@@ -22,6 +22,17 @@
   }
   addEventListener("resize", fit);
 
+  /* Konzept-Sprechblasen an Elementen der Demos (nur bei eingeschaltetem Schalter „Kurskonzepte“) */
+  SC.short = {hook:"Hook",fogg:"Fogg",choice:"Auswahlparadox",nudge:"Nudging",proof:"Social Proof",ikea:"IKEA-Effekt",moderation:"Moderation",commdesign:"Komm.-Design",graph:"Social Graph",soc:"Sense of Community",element:"Verb. Element",rules10:"10 Regeln",mass:"Krit. Masse",governance:"Governance",firstweek:"Erste Woche",roles:"Lifecycle",jansen:"Erste Antwort",storytelling:"Storytelling",defaults:"Opt-in",brand:"Brand Community",recip:"Reziprozität",lasswell:"Lasswell",matrix:"Matrix",ethics:"Ethik"};
+  SC.ctag = function (keys, style, o) {
+    o = o || {};
+    if (!keys || !keys.length) return "";
+    const c = SC.concepts && SC.concepts[keys[0]];
+    const label = keys.map(k => SC.short[k] || k).join(" + ");
+    const ref = keys.length === 1 && c && !o.noref ? `<small>${c.slide.split(" · ")[0]}</small>` : "";
+    return `<span class="ctag${o.left ? " al" : ""}" aria-hidden="true"${style ? ` style="${style}"` : ""}>💡 ${label}${ref}</span>`;
+  };
+
   /* Kopfzeile */
   SC.header = function (current) {
     const top = document.createElement("header");

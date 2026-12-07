@@ -181,43 +181,48 @@ const T = {
   two2: tile("sky","TWO SUNDAYS · LENA, APPENZELL","Sunday = hiking and Zmorge.","“At home, Sunday is the quiet day outside.”")
 };
 const POSTS = {
-  drop: {loc:"St. Gallen", slides:["drop1","drop2","drop3"], when:()=>S.day==="Sat"?"Just now":"Yesterday",
+  drop: {cc:["hook","choice"], loc:"St. Gallen", slides:["drop1","drop2","drop3"], when:()=>S.day==="Sat"?"Just now":"Yesterday",
     cap:"Three ideas for tomorrow ☀️ Members: the poll is waiting in the WhatsApp Community. New in St. Gallen? Your way in is the next Big Sunday – link in bio."},
-  olma: {loc:"OLMA St. Gallen", slides:["olma"], when:()=>"2 days ago", link:true,
+  olma: {cc:["fogg"], loc:"OLMA St. Gallen", slides:["olma"], when:()=>"2 days ago", link:true,
     cap:"Next Big Sunday is a Special Sunday: together to the OLMA 🎡 Your way into the Sunday Club community."},
-  pics: {loc:"Gallusplatz", slides:["pics","pics2","pics3"], when:()=>"Sunday",
+  pics: {cc:["proof"], loc:"Gallusplatz", slides:["pics","pics2","pics3"], when:()=>"Sunday",
     cap:"Sunday in Pictures 📷 12 people, 7 countries, one Zmorge – and a sunset on the Freudenberg. Posted with everyone's consent."},
-  first: {loc:"St. Gallen", slides:["first1","first2"], when:()=>"3 days ago",
+  first: {cc:["storytelling"], loc:"St. Gallen", slides:["first1","first2"], when:()=>"3 days ago",
     cap:"My First Sunday 🇮🇹 Sofia on her first Sunday in St. Gallen – before and after. What was yours like? Tell us in three sentences 👇"},
-  explained: {loc:"St. Gallen", slides:["exp1","exp2","exp3"], when:()=>"5 days ago",
+  explained: {cc:["soc"], loc:"St. Gallen", slides:["exp1","exp2","exp3"], when:()=>"5 days ago",
     cap:"Swiss Sunday Explained 🇨🇭 Lena answers the question every newcomer asks. Save it for your first Sunday ⌑"},
-  two: {loc:"St. Gallen", slides:["two1","two2"], when:()=>"1 week ago",
+  two: {cc:["graph"], loc:"St. Gallen", slides:["two1","two2"], when:()=>"1 week ago",
     cap:"Two Sundays, one city. Mateo and Lena on what Sunday means at home. How do you spend yours?"},
-  hosts: {loc:"St. Gallen", slides:["hosts"], when:()=>"2 weeks ago",
+  hosts: {cc:["roles"], loc:"St. Gallen", slides:["hosts"], when:()=>"2 weeks ago",
     cap:"Meet our Local Hosts 👋 Members who organise Big Sundays with us. Say hi at the next Big Sunday!"}
 };
 const GRID = [["drop1","drop"],["drop2","drop"],["olma","olma"],["pics","pics"],["first1","first"],["exp1","explained"],["two1","two"],["hosts","hosts"],["drop3","drop"]];
 
 /* Highlights (SA F30: Pull über Highlights; Interaktion über Umfragen und Fragen in Stories, VL02 F65) */
 const STORY = {
-  explained: {n:"Swiss Sunday Explained", frames:[
+  explained: {n:"Swiss Sunday Explained", cc:["storytelling"], frames:[
     {cls:"sky", tk:"SWISS SUNDAY EXPLAINED", h:"Why is everything closed on Sunday?", poll:{q:"Did this surprise you on your first Sunday?", o:["Yes! 😮","Not really"], pct:[81,19]}},
     {cls:"gold", tk:"SONNTAGSRUHE", h:"Sunday is a rest day.", p:"Most shops close, streets are quiet, Locals spend the day in private – outdoors or with family."},
     {cls:"red", tk:"WHAT'S OPEN", h:"Station shops, cafés, museums – and the hills.", p:"Explained by Lena, Local from Appenzell. Got a question? Ask in Q&A."}]},
-  first: {n:"My First Sunday", frames:[
+  first: {n:"My First Sunday", cc:["ikea"], frames:[
     {cls:"cream", tk:"MY FIRST SUNDAY · SOFIA, ITALY", h:"“Everything was closed.”", p:"In Milan, Sunday means lunch with the whole family. Here, I ate alone – until the Big Sunday."},
     {img:"zmorge", cap:"Now: Zmorge with friends from five countries.", small:"SHARED WITH SOFIA'S CONSENT"},
     {cls:"gold", tk:"YOUR TURN", h:"What was your first Sunday like?", ask:true}]},
-  hlpics: {n:"Sunday in Pictures", frames:[
+  hlpics: {n:"Sunday in Pictures", cc:["defaults"], frames:[
     {img:"zmorge", cap:"12 people, 7 countries, one Zmorge.", small:"SUNDAY IN PICTURES · WITH EVERYONE'S CONSENT"},
     {img:"mountain", cap:"Sunset on the Freudenberg.", small:"COMMUNITY SUNDAY · ORGANISED BY MEMBERS"},
     {img:"group", cap:"Big Sunday in the Welcome Week.", small:"SUNDAY CLUB · ST. GALLEN"}]},
-  involved: {n:"Get Involved", frames:[
+  voices: {n:"Voices", cc:["proof"], frames:[
+    {cls:"sky", tk:"VOICES · MATEO, SPAIN", h:"“I came alone. I left with plans for next Sunday.”", p:"Exchange student · joined at the Big Sunday in the Welcome Week."},
+    {cls:"gold", tk:"VOICES · AIKO, JAPAN", h:"“My first question got an answer in five minutes – and an invite to Zmorge.”", p:"Master's student · mostly reads along."},
+    {cls:"cream", tk:"VOICES · SOFIA, ITALY", h:"“A few weeks in, I hosted my first Zmorge.”", p:"Exchange student · organised her own Community Sunday."},
+    {cls:"red", tk:"VOICES · YOUR TURN", h:"Share your Sunday story.", p:"Reply to “My First Sunday” – we only post it with your consent."}]},
+  involved: {n:"Get Involved", cc:["roles"], frames:[
     {cls:"gold", tk:"GET INVOLVED · LOCAL HOST", h:"Become a Local Host.", p:"After three Big Sundays and one Community Sunday of your own, you can host with the core team."},
     {cls:"sky", tk:"LOCAL HOST · LENA, APPENZELL", h:"“I show newcomers my St. Gallen – and see it with new eyes.”", p:"Local Hosts give insider tips and company on Sundays. They get international contacts and a new view of home."},
     {cls:"cream", tk:"GET INVOLVED · PARTNERS", h:"Café, museum, club or mountain railway?", p:"Offer a place, a discount or a programme – and welcome new guests on quiet Sundays. We are non-profit: no fees, no ads in our chats."},
     {cls:"red", tk:"GET INVOLVED", h:"Tell us what you'd like to do.", p:"Short request – the core team gets back to you.", link:true}]},
-  join: {n:"How to Join", frames:[
+  join: {n:"How to Join", cc:["rules10"], frames:[
     {cls:"sky", tk:"HOW TO JOIN · 1/3", h:"Follow along.", p:"See what a Sunday with us looks like – no commitment."},
     {cls:"gold", tk:"HOW TO JOIN · 2/3", h:"Register for a Big Sunday.", p:"Short form, then sign up via Eventfrog. For newcomers and Locals aged 18–35."},
     {cls:"red", tk:"HOW TO JOIN · 3/3", h:"Meet us – scan the QR code.", p:"At the Big Sunday you meet the team in person and join our WhatsApp Community."}]}
@@ -281,7 +286,7 @@ function post(id){
   const P = POSTS[id], cur = E.cur(), live = !E.done, n = P.slides.length, i = Math.min(S.ps[id]||0, n-1);
   const tapR = id==="drop" && cur.expect==="slide-end" && live, tapAv = id==="drop" && cur.expect==="hl-give" && S.view==="feed" && live;
   const link = P.link ? ` <button data-link class="${cur.expect==="register"&&live?"tap":""}" style="color:#00376b;font-weight:700">🔗 Register here</button>` : "";
-  return `<div class="post"><div class="ph"><button class="av${tapAv?" tap":""}" data-go="profile">${SC.mark}</button><span><button data-go="profile" style="text-align:left"><b>sundayclub.sg</b></button><span>${P.loc}</span></span><span class="dots">···</span></div>
+  return `<div class="post"><div class="ph" style="position:relative">${SC.ctag(P.cc,"top:auto;bottom:-10px;right:auto;left:56px",{left:true})}<button class="av${tapAv?" tap":""}" data-go="profile">${SC.mark}</button><span><button data-go="profile" style="text-align:left"><b>sundayclub.sg</b></button><span>${P.loc}</span></span><span class="dots">···</span></div>
     <div class="car"><div class="track" style="transform:translateX(-${i*100}%)">${P.slides.map(k=>`<div class="slide">${T[k]}</div>`).join("")}</div>
       ${n>1?`<span class="cnt">${i+1}/${n}</span>`:""}
       ${i>0?`<button class="arr l" data-slide="${id}:-1" aria-label="Back">‹</button>`:""}
@@ -303,16 +308,15 @@ function feed(){
      <div class="st"><span class="ring"><span style="background:#FBD9D6">A</span></span><small>aiko.sg</small></div></div>
    ${order.map(post).join("")}</div>${navbar}`;
 }
-const HL = [["give","#F2B230","⇄","Give &amp; Take","hl-give"],["explained","#BFD8EE","🇨🇭","Swiss Sunday Explained","story-poll"],["first","#FBD9D6","1st","My First Sunday","story-reply"],["join","#E8432E","→","How to Join",""],["involved","#16213E","＋","Get Involved",""],["hlpics","#FBF3E6","📷","Sunday in Pictures",""]];
+const HL = [["give","#F2B230","⇄","Give &amp; Take","hl-give"],["voices","#FBD9D6","❝","Voices",""],["explained","#BFD8EE","🇨🇭","Swiss Sunday Explained","story-poll"],["first","#FBD9D6","1st","My First Sunday","story-reply"],["join","#E8432E","→","How to Join",""],["involved","#16213E","＋","Get Involved",""],["hlpics","#FBF3E6","📷","Sunday in Pictures",""]];
 function profile(){
   const cur = E.cur();
   return `<div class="ig-top"><button data-go="feed" style="font-size:26px">‹</button><span style="font-weight:700;font-size:16px">sundayclub.sg</span><span class="ics"><span>···</span></span></div>
   <div class="feed"><div class="prof"><div class="row1"><span class="bigav">${SC.mark}</span><span><span class="nm">Sunday Club St. Gallen</span><br><span style="font-size:13px;color:#737373">Non-profit community · St. Gallen</span></span></div>
-    <div class="bio">When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><button data-link style="color:#00376b;font-weight:600">🔗 Next Big Sunday – register</button><br><button data-partner style="color:#00376b;font-weight:600">🤝 Become a Local Host or partner</button></div>
-    <div class="proof"><span>☀️ Big Sunday monthly</span><span>🗓️ Member-run Sundays</span></div>
+    <div class="bio" style="position:relative">${SC.ctag(["fogg"],"top:auto;bottom:24px;right:0")}When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br><button data-link style="color:#00376b;font-weight:600">🔗 Next Big Sunday – register</button><br><button data-partner style="color:#00376b;font-weight:600">🤝 Become a Local Host or partner</button></div>
     <div class="fol"><span class="avs"><i style="background:#1F7A8C">L</i><i style="background:#C0392B">A</i><i style="background:#D35400">S</i></span><span>Followed by <b>lena.appenzell</b>, <b>aiko.sg</b> and others you know</span></div>
     <div class="btns"><span>Following ⌄</span><span>Message</span></div></div>
-  <div class="hls">${HL.map(([k,c,ic,n,ex])=>`<button class="hl${ex&&cur.expect===ex&&!E.done&&!S.story?" tap":""}" data-story="${k}"><span class="c"><span style="background:${c};${k==="join"||k==="involved"?"color:#fff;":""}">${ic}</span></span>${n}</button>`).join("")}</div>
+  <div style="position:relative">${SC.ctag(["storytelling"],"top:-6px;right:10px",{noref:true})}${SC.ctag(["proof"],"top:-6px;right:auto;left:62px",{left:true})}<div class="hls">${HL.map(([k,c,ic,n,ex])=>`<button class="hl${ex&&cur.expect===ex&&!E.done&&!S.story?" tap":""}" data-story="${k}"><span class="c"><span style="background:${c};${k==="join"||k==="involved"?"color:#fff;":""}">${ic}</span></span>${n}</button>`).join("")}</div></div>
   <div class="grid">${GRID.map(([t,p])=>`<button data-post="${p}" aria-label="Open post">${T[t]}</button>`).join("")}</div></div>${navbar}`;
 }
 function postView(){
@@ -343,7 +347,7 @@ function story(){
     const [n,c,g,b]=GIVE[S.frame];
     return `<div class="story"><div class="bars">${GIVE.map((_,i)=>`<i class="${i<=S.frame?"on":""}"></i>`).join("")}</div>
      <div class="sh"><span class="av">${SC.mark}</span>sundayclub.sg · Give &amp; Take<button class="x" data-close>×</button></div>
-     <div class="body" style="background:${c};color:#16213E"><div class="frame"><div class="give"><span class="tk" style="font-family:'JetBrains Mono';font-size:12px;font-weight:600">GIVE &amp; TAKE ${S.frame+1}/3</span><h4>${n}</h4>
+     <div class="body" style="background:${c};color:#16213E">${SC.ctag(["recip"],"top:16px;right:12px")}<div class="frame"><div class="give"><span class="tk" style="font-family:'JetBrains Mono';font-size:12px;font-weight:600">GIVE &amp; TAKE ${S.frame+1}/3</span><h4>${n}</h4>
        <div class="g"><b>GIVES</b>${g}</div><div class="g"><b>GETS</b>${b}</div><div class="q">Everyone gives something, everyone gets something.</div></div></div>
        <button class="tapz l" data-frame="-1" aria-label="Back"></button><button class="tapz r" data-frame="1" aria-label="Next"></button><button data-frame="1" class="tap" style="position:absolute;right:14px;bottom:14px;z-index:3;background:#16213E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px">Next ›</button></div>
      <div class="foot"><span class="in">Reply to sundayclub.sg…</span></div></div>`;
@@ -353,7 +357,7 @@ function story(){
     const nextTap = (cur.expect==="story-reply" && S.story==="first" && !last && !E.done) || (cur.expect==="story-poll" && S.spoll!=null && !last && false);
     return `<div class="story"><div class="bars">${st.frames.map((_,i)=>`<i class="${i<=S.frame?"on":""}"></i>`).join("")}</div>
      <div class="sh"><span class="av">${SC.mark}</span>sundayclub.sg · ${st.n}<button class="x" data-close>×</button></div>
-     <div class="body"><button class="tapz l" data-frame="-1" aria-label="Back"></button><button class="tapz r" data-frame="1" aria-label="Next"></button>${frameHTML(f)}
+     <div class="body">${SC.ctag(st.cc,"top:auto;bottom:12px;right:12px")}<button class="tapz l" data-frame="-1" aria-label="Back"></button><button class="tapz r" data-frame="1" aria-label="Next"></button>${frameHTML(f)}
        ${f.poll||f.ask?"":`<button data-frame="1" class="${nextTap?"tap":""}" style="position:absolute;right:14px;top:14px;z-index:3;background:#16213E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px">${last?"Close":"Next ›"}</button>`}
        ${f.poll&&S.spoll!=null?`<button data-frame="1" style="position:absolute;right:14px;top:14px;z-index:3;background:#16213E;color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px">Next ›</button>`:""}</div>
      <div class="foot"><span class="in">Reply to sundayclub.sg…</span></div></div>`;

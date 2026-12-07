@@ -11,7 +11,7 @@
 <style>
 /* ---------- WhatsApp-Oberfläche (nachgebaut, ohne echtes Konto) ---------- */
 .screen{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif;color:#111b21}
-.wa-head{flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 10px;background:#f7f8fa;border-bottom:1px solid #e3e5e8}
+.wa-head{position:relative;flex:none;display:flex;align-items:center;gap:10px;padding:6px 14px 10px;background:#f7f8fa;border-bottom:1px solid #e3e5e8}
 .wa-head .back{font-size:30px;line-height:1;color:#1FA855;width:22px;margin-top:-3px}
 .wa-head .av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden}
 .wa-head .nm{font-weight:700;font-size:16px;line-height:1.15}
@@ -144,9 +144,9 @@ const PEOPLE = {
   aiko:{n:"Aiko",c:"#C0392B"}, sofia:{n:"Sofia",c:"#D35400"}, me:{n:"Mateo",c:"#000"}
 };
 const GROUPS = {
-  ann:{n:"Announcements",ic:"📣",sub:"Sunday Club St. Gallen · Team & Local Hosts post"},
-  plans:{n:"Sunday Plans",ic:"🗓️",sub:"Sunday Club St. Gallen · Members make plans"},
-  qa:{n:"Q&A",ic:"💬",sub:"Sunday Club St. Gallen · Questions & answers"},
+  ann:{n:"Announcements",cc:["commdesign"],ic:"📣",sub:"Sunday Club St. Gallen · Team & Local Hosts post"},
+  plans:{n:"Sunday Plans",cc:["graph"],ic:"🗓️",sub:"Sunday Club St. Gallen · Members make plans"},
+  qa:{n:"Q&A",cc:["moderation"],ic:"💬",sub:"Sunday Club St. Gallen · Questions & answers"},
   dm:{n:"Sunday Club Team",ic:"",sub:"Direct message · confidential",dm:true}
 };
 /* Gruppenbeschreibungen mit Netiquette (SA F18–21 „Netiquette in jeder Gruppenbeschreibung“, 3.1, 3.3; Hausregeln KP S. 15) */
@@ -180,21 +180,21 @@ const DROP3 = `☀️ <b>SUNDAY DROP #03</b> · SAT 18:00
 🗣 Swiss German word of the week: <b>Zopf</b> – the braided bread for Sunday breakfast.`;
 function seed(){
   S.day="Welcome Week · Big Sunday"; S.time="17:40";
-  add("ann",{type:"sys", text:"You joined via the QR code at the Big Sunday. Your phone number is only visible to admins and members of the same group."});
+  add("ann",{type:"sys", cc:["rules10"], text:"You joined via the QR code at the Big Sunday. Your phone number is only visible to admins and members of the same group."});
   add("ann",{type:"sys", text:"📌 Pinned by Sunday Club Team"});
-  add("ann",{from:"team", text:WELCOME, rx:"👋 18"});
-  add("plans",{type:"sys", text:"📌 Pinned: Propose a Sunday with What · When · Meeting point. Everyone can join – members can bring a buddy."});
+  add("ann",{from:"team", cc:["governance"], text:WELCOME, rx:"👋 18"});
+  add("plans",{type:"sys", cc:["nudge"], text:"📌 Pinned: Propose a Sunday with What · When · Meeting point. Everyone can join – members can bring a buddy."});
   S.day="Saturday · last week"; S.time="18:00";
   add("ann",{from:"team", text:DROP3});
   add("plans",{from:"sofia", time:"18:40", text:"Who's coming to mine for Zmorge tomorrow? 🥐 First time baking a Zopf – Lena gave me her recipe."});
-  add("plans",{type:"event", from:"sofia", time:"18:41", title:"Zmorge at Sofia's", when:"Sunday · 11:00", where:"Address shared with those going", going:"5 going"});
+  add("plans",{type:"event", cc:["proof"], from:"sofia", time:"18:41", title:"Zmorge at Sofia's", when:"Sunday · 11:00", where:"Address shared with those going", going:"5 going"});
   add("plans",{from:"lena", time:"18:52", text:"I'll bring jam from Appenzell 😄"});
   add("plans",{from:"me", time:"19:10", text:"I'm in! 🙌"});
   S.day="Sunday · last week";
-  add("plans",{from:"sofia", time:"15:20", img:"group", text:"Thanks for coming, everyone 🧡 The Zopf survived!", rx:"❤️ 5"});
+  add("plans",{from:"sofia", cc:["soc"], time:"15:20", img:"group", text:"Thanks for coming, everyone 🧡 The Zopf survived!", rx:"❤️ 5"});
   S.day="Tuesday";
   add("qa",{from:"jonas", time:"20:14", text:"Quick question: why wasn't anyone at the glass recycling on Sunday? 😅"});
-  add("qa",{from:"lena", time:"20:31", text:"Sunday is a quiet day here – Sonntagsruhe 🤫 No glass recycling, no loud work, most shops closed. Saturday works!", rx:"🙏 3"});
+  add("qa",{from:"lena", cc:["jansen"], time:"20:31", text:"Sunday is a quiet day here – Sonntagsruhe 🤫 No glass recycling, no loud work, most shops closed. Saturday works!", rx:"🙏 3"});
   S.day="Thursday";
   add("qa",{from:"sofia", time:"12:05", text:"Any easy walks for beginners? No real hiking gear yet."});
   add("qa",{from:"lena", time:"12:40", text:"Freudenberg! It's right above the city and the view over Lake Constance is amazing. Or a round at Drei Weieren 🌲"});
@@ -235,8 +235,8 @@ const DROP8 = `☀️ <b>SUNDAY DROP #05</b> · SAT 18:00
 const STEPS = [
   { id:"drop", hint:"Öffne die Gruppe „Announcements“ (oder tippe auf die Mitteilung).", expect:"open:ann",
     enter(){ S.day="Saturday"; S.time="18:00"; S.chat="home";
-      add("ann",{from:"team", text:DROP7});
-      S.polls.drop7 = add("ann",{type:"poll", key:"drop7", from:"team", q:"Where are you joining tomorrow?", multi:true,
+      add("ann",{from:"team", cc:["hook","choice"], text:DROP7});
+      S.polls.drop7 = add("ann",{type:"poll", key:"drop7", cc:["fogg"], from:"team", q:"Where are you joining tomorrow?", multi:true,
         opts:[["Zmorge at Gallusplatz",5,"Lena, Sofia, Jonas +2"],["Freudenberg at 13:00",1,"Jonas"],["Textile Museum (if it rains)",1,""],["Not this time",2,""]], mine:[]});
       S.banner = {g:"ann", t:"Sunday Club · Announcements", x:"Sunday Club Team: ☀️ SUNDAY DROP #04 – Tomorrow's on."}; },
     async complete(){ S.banner=null; S.chat="ann"; S.unread.ann=0; } },
@@ -249,13 +249,13 @@ const STEPS = [
       S.draft="🥾 Freudenberg tomorrow · 13:00 · meet under the station clock. Anyone joining?"; },
     async complete(live){ send("plans");
       await say(live,"plans","lena","I'm in! 🙌 I know the way up.");
-      await say(live,"plans","jonas","+1! Can I bring a buddy? My flatmate isn't in the group yet.");
+      await say(live,"plans","jonas","+1! Can I bring a buddy? My flatmate isn't in the group yet.",{cc:["mass"]});
       S.chips=[{id:"buddy", t:"Sure, bring them along! 👍"}];
       if (!live) chip("buddy"); } },
   { id:"qa", hint:"Tippe auf den Vorschlag „Invite Aiko to Zmorge“.", expect:"chip:invite",
     enter(){ S.time="19:05"; S.chat="qa"; S.chips=[];
       add("qa",{from:"aiko", text:"Hi everyone, I'm new here 👋 Where can I buy groceries on Sundays?", time:"18:58"});
-      add("qa",{from:"lena", text:"Welcome Aiko! The shops at the main station are open on Sundays 🙂", time:"19:03"});
+      add("qa",{from:"lena", cc:["firstweek"], text:"Welcome Aiko! The shops at the main station are open on Sundays 🙂", time:"19:03"});
       S.chips=[{id:"invite", t:"Invite Aiko to Zmorge"}]; },
     async complete(live){ S.chips=[];
       S.draft="@Aiko we're doing Zmorge tomorrow at 10 at Gallusplatz – come along, you won't be on your own 😊"; send("qa"); render();
@@ -263,7 +263,7 @@ const STEPS = [
   { id:"counter", hint:"Reagiere mit 👍 auf die Nachricht des Teams.", expect:"react:counter",
     enter(){ S.day="Sunday"; S.time="09:00"; S.chat="ann";
       Object.assign(S.polls.drop7.opts[0], {1:7, 2:"Lena, Sofia, Jonas, Aiko +3"});
-      add("ann",{id:"counter", from:"team", text:"☕ Zmorge at 10: already <b>8 in, including 3 Locals</b>. Feel free to drop by!"});
+      add("ann",{id:"counter", cc:["proof"], from:"team", text:"☕ Zmorge at 10: already <b>8 in, including 3 Locals</b>. Feel free to drop by!"});
       S.notif = {t:"Event reminder · Sunday Club", x:"Zmorge at Gallusplatz starts in 1 hour – see you soon! (Reminders can be turned off anytime.)"}; },
     async complete(){ find("counter").rx="👍"; S.notif=null; } },
   { id:"sunday", hint:null, time:"So 10:00",
@@ -272,20 +272,20 @@ const STEPS = [
   { id:"recap", hint:"Erlaube in der Umfrage, dass die Fotos auf Instagram erscheinen.", expect:"vote:consent",
     doneText:"Nur Fotos mit Zustimmung aller Abgebildeten gehen auf Instagram.",
     enter(){ S.time="18:30"; S.chat="ann";
-      add("ann",{from:"team", imgs:["zmorge","group"], text:"12 people, 7 countries, one Zmorge. The new Drop arrives next Saturday. ☀️"});
-      S.polls.consent = add("ann",{type:"poll", key:"consent", from:"team", q:"📸 May we post these photos on Instagram?", sub:"We only post a photo if everyone in it says yes.", multi:false,
+      add("ann",{from:"team", cc:["storytelling"], imgs:["zmorge","group"], text:"12 people, 7 countries, one Zmorge. The new Drop arrives next Saturday. ☀️"});
+      S.polls.consent = add("ann",{type:"poll", key:"consent", cc:["defaults"], from:"team", q:"📸 May we post these photos on Instagram?", sub:"We only post a photo if everyone in it says yes.", multi:false,
         opts:[["Yes, fine with me",6,""],["Please don't post me",0,""]], mine:[]}); },
     async complete(live, sub){ const p=S.polls.consent; if (sub===undefined) p.mine=[0]; } },
   { id:"share", hint:"Foto und Tipp sind vorbereitet – tippe auf Senden.", expect:"send",
     enter(){ S.time="19:00"; S.chat="plans"; S.chips=[];
       S.draft="Freudenberg was amazing 🌄 Tip: stay up there until sunset! Thanks @Lena for showing us the way."; S.draftImg="mountain"; },
-    async complete(live){ const m = add("plans",{from:"me", text:S.draft, img:S.draftImg}); S.draft=""; S.draftImg=null; render();
+    async complete(live){ const m = add("plans",{from:"me", cc:["recip"], text:S.draft, img:S.draftImg}); S.draft=""; S.draftImg=null; render();
       if (live) await E.sleep(700); m.rx="❤️ 2"; render();
       await say(live,"plans","lena","So glad you came! Same time next Sunday? 😄");
       await say(live,"plans","jonas","Count me in – and my flatmate too!"); } },
   { id:"drop2", hint:null, time:"Sa +1 Woche",
     enter(){ S.day="Saturday · one week later"; S.time="18:00"; S.chat="ann";
-      add("ann",{from:"team", text:DROP8, star:true}); },
+      add("ann",{from:"team", cc:["ikea"], text:DROP8, star:true}); },
     async complete(){} },
   { id:"host", extra:true, time:"Mitte Nov.", where:"WhatsApp · Nachricht vom Kernteam", title:"Einladung zum Co-Host",
     member:"Mateo war an drei Big Sundays und hat einen eigenen Community Sunday organisiert. Das Team fragt ihn persönlich, ob er mitorganisieren möchte.",
@@ -295,7 +295,7 @@ const STEPS = [
     hint:"Öffne die Nachricht vom Team und tippe auf „Yes, let's talk!“.", expect:"chip:host", openHint:"dm",
     doneText:"Nächster Schritt: Kennenlerngespräch, dann Co-Host mit dem Kernteam.",
     enter(){ S.day="Mid-November"; S.time="12:15"; S.chat="home"; S.chips=[];
-      add("dm",{from:"team", text:"Hi Mateo 👋 You've been to three Big Sundays and organised your own Community Sunday – thank you! Would you like to co-host the next Big Sunday with us? We'd start with a short chat over coffee. No pressure 🙂"});
+      add("dm",{from:"team", cc:["roles"], text:"Hi Mateo 👋 You've been to three Big Sundays and organised your own Community Sunday – thank you! Would you like to co-host the next Big Sunday with us? We'd start with a short chat over coffee. No pressure 🙂"});
       S.chips=[{id:"host", t:"Yes, let's talk! 🙌"}];
       S.banner = {g:"dm", t:"Sunday Club Team", x:"Hi Mateo 👋 Would you like to co-host the next Big Sunday with us?"}; },
     async complete(live){ S.banner=null; S.chat="dm"; S.unread.dm=0; S.chips=[]; S.draft="Yes, let's talk! 🙌"; send("dm"); render();
@@ -308,7 +308,7 @@ const STEPS = [
     hint:"Beantworte die Umfrage „Are you still around in St. Gallen?“.", expect:"vote:still",
     doneText:"Wer bleibt, bleibt Member. Wer wegzieht, wird Alumni und liest weiter mit.",
     enter(){ S.day="End of semester"; S.time="18:00"; S.chat="ann"; S.chips=[]; S.banner=null;
-      S.polls.still = add("ann",{type:"poll", key:"still", from:"team", q:"Are you still around in St. Gallen?", sub:"Semester check – so we know who's here next term.", multi:false,
+      S.polls.still = add("ann",{type:"poll", key:"still", cc:["roles"], from:"team", q:"Are you still around in St. Gallen?", sub:"Semester check – so we know who's here next term.", multi:false,
         opts:[["Yes, still here",31,""],["I've moved away",12,""]], mine:[]}); },
     async complete(live, sub){ const p=S.polls.still; if (sub===undefined) p.mine=[1];
       add("ann",{type:"sys", text: p.mine[0]===1 ? "You're now Sunday Club Alumni 🧡 You stay in Announcements – come back for a Sunday anytime." : "Great – see you next Sunday! ☀️"}); } }
@@ -329,7 +329,7 @@ const INTRO = { lena:"From Appenzell · Local, studying at HSG · Favourite Sund
 function status(){ return `<div class="status" style="${S.chat==="offline"?"color:#FBF3E6;background:#16213E":""}"><span>${esc(S.time)}</span><span class="isl"></span><span class="ic">●●● <i></i></span></div>`; }
 function msgHTML(m, chat){
   if (m.type==="day") return `<div class="day">${esc(m.text)}</div>`;
-  if (m.type==="sys") return `<div class="sys">${esc(m.text)}</div>`;
+  if (m.type==="sys") return `<div class="sys" style="position:relative">${esc(m.text)}${SC.ctag(m.cc)}</div>`;
   const P = PEOPLE[m.from], me = m.from==="me", isNew = !seen.has(m.id);
   const who = me ? "" : `<button class="who" data-prof="${m.from}" style="color:${P.c}">${esc(P.n)}</button>`;
   let body;
@@ -346,7 +346,7 @@ function msgHTML(m, chat){
     const one = m.img ? `<div class="imgs">${SC.illus[m.img]}</div>` : "";
     body = imgs + one + m.text;
   }
-  return `<div class="msg${me?" me":""}${m.rx?" has-rx":""}${isNew?" pop":""}${m.star?" star":""}" data-id="${m.id}">${who}${body}<span class="tm">${esc(m.time)}</span>${m.rx?`<span class="rx">${m.rx}</span>`:""}</div>`
+  return `<div class="msg${me?" me":""}${m.rx?" has-rx":""}${isNew?" pop":""}${m.star?" star":""}" data-id="${m.id}">${SC.ctag(m.cc, me?"right:auto;left:6px":"")}${who}${body}<span class="tm">${esc(m.time)}</span>${m.rx?`<span class="rx">${m.rx}</span>`:""}</div>`
     + (m.id==="counter" && !m.rx ? `<button class="react-btn" data-react="counter">👍 ❤️ 😂 😮</button>` : "");
 }
 function render(){
@@ -369,7 +369,7 @@ function render(){
       <span class="sticker gold">Sunntig = Sunday</span></div>`;
   } else {
     const G = GROUPS[S.chat];
-    h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Back">‹</button><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><button class="ttl" ${G.dm?"":`data-info="${S.chat}"`}><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></button></div>`;
+    h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Back">‹</button><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><button class="ttl" ${G.dm?"":`data-info="${S.chat}"`}><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></button>${SC.ctag(G.cc,"top:auto;bottom:-10px;right:10px")}</div>`;
     h += `<div class="chat" id="chat">${S.msgs[S.chat].map(m=>msgHTML(m,S.chat)).join("")}
       ${S.typing && S.typing.chat===S.chat ? `<div class="typing">${PEOPLE[S.typing.who].n} is typing<i></i><i></i><i></i></div>`:""}</div>`;
     if (S.chat==="ann") h += `<div class="adminonly">Only admins and hosts can send messages</div>`;
