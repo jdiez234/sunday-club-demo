@@ -34,6 +34,33 @@ SC.concepts = {
   brand:      { name: "Brand Community und Owned/Shared/Earned Media", slide: "VL03 F10, F16–17", core: "Gemeinsames Bewusstsein, Rituale und Verantwortung; Mitglieder werden Botschafter.", how: "Owned: Instagram, WhatsApp, Drop. Shared: Fotos und Empfehlungen der Members. Earned: SHSG-Buddy-System, International Office. Alumni empfehlen weiter.", src: "SA F29" }
 };
 
+/* Konzept-Karten: jedes Konzept nur über unsere Community erklärt (was wir tun + warum). core bleibt für die Quellenkarten. */
+SC.conceptText = {
+  element: "Der Sonntag ist unser Ritual, auf das alle Funktionen zurückgehen. Locals lieben ihren Sonntag schon, Newcomer stehen vor geschlossenen Läden: Wir erfinden kein Interesse, wir bauen die Brücke dazu.",
+  matrix: "Jedes Bedürfnis bekommt bei uns einen Kanal, eine Information und eine Funktion: Orientierung → Drop, Austausch → Sunday Plans, Zugehörigkeit → Big und Community Sunday, Inspiration → Instagram, Mitgestalten → eigene Tipps.",
+  commdesign: "Announcements sendet one-to-many und zeitversetzt; Sunday Plans und Q&A laufen many-to-many, spontan oder später. WhatsApp kann beides, darum genügt ein Messenger für Info und Austausch.",
+  lasswell: "Jeder Ablauf ist durchdacht: wer was in welchem Kanal an wen sagt und mit welcher Wirkung, inklusive Rückweg: Frage → Antwort, Einladung → Zusage.",
+  roles: "Mitglieder wachsen in Stufen: Visitor → Member → Local Host → Alumni. Dazu entstehen informelle Rollen wie Welcomer, Local Expert, Connector und Initiator, weil Verantwortung im Alltag gelebt wird.",
+  firstweek: "Für die erste Woche reicht das WhatsApp-Profil; die erste Aktivität ist eine Reaktion auf den Drop oder eine Frage im Q&A. Ein Welcomer begrüsst, ein Local antwortet: So ist vorher klar, wer zuerst auf Neue zugeht.",
+  graph: "Auf Instagram folgt man dem Club (einseitig). Am Sonntag entsteht der Freundschaftsgraph zwischen Members (wechselseitig) – genau diesen Wechsel wollen wir erreichen.",
+  mass: "Wir starten klein in St. Gallen mit Freunden des Teams als ersten Locals, damit niemand als Erster ins Wasser springen muss (Pinguin-Effekt). Erst wenn Sonntage ohne Anstoss des Teams stattfinden, trägt sich die Community.",
+  hook: "Der Drop am Samstag 18:00 ist der Trigger, der Klick in der Umfrage die Handlung, neue Leute und Orte die variable Belohnung. Fotos, Tipps und eigene Sonntage sind das Investment und liefern den nächsten Drop.",
+  fogg: "Die Motivation ist da („Was mach ich am Sonntag?“). Der Drop am Samstag 18:00 ist der Trigger; zusagen ist ein Klick in der Umfrage, dazu drei Tipps mit klarer Zeit und klarem Ort – also eine kleine Hürde.",
+  nudge: "Wir lenken sanft, ohne Optionen wegzunehmen: Umfrage im Drop, Zähler, Welcomer. Ziel sind mehr Zusagen pro Drop; ob es wirkt, testen wir mit einigen Wochen Drop mit und ohne Umfrage.",
+  proof: "„Schon 8 dabei, darunter 3 Locals“, echte Fotos und verifizierte Local Hosts zeigen Neuen, dass andere schon hingehen – wer zögert, orientiert sich an anderen. Die Zahlen sind immer echt.",
+  choice: "Der Drop enthält höchstens drei Tipps, weil zu viel Auswahl die Entscheidung lähmt.",
+  ikea: "Ein Tipp im Drop stammt von einem Mitglied, mit Namen, und Members organisieren Community Sundays selbst. Was man mitgestaltet, ist einem mehr wert – so wächst die Bindung.",
+  recip: "Jede Rolle gibt etwas und bekommt etwas; das Instagram-Highlight „Give & Take“ macht das sichtbar. Wer etwas bekommt, gibt gern zurück.",
+  soc: "„Sonntags ist alles zu“ verbindet; Newcomer und Locals brauchen einander, und feste Rituale geben Zugehörigkeit. So entsteht ein Wir-Gefühl.",
+  moderation: "Das Team gibt Struktur, ist Vorbild und offenes Ohr: Bleibt eine Erstfrage offen, zieht es ein erfahrenes Mitglied hinzu. Koordiniert sich ein Treffen selbst, greift es bewusst nicht ein.",
+  governance: "Fünf Hausregeln, Englisch als gemeinsame Sprache, Fotos nur mit Einverständnis, Aufnahme erst nach persönlichem Kennenlernen. Weil im Chat Mimik und Tonfall fehlen, braucht es klare Regeln und Meldewege.",
+  storytelling: "Der Drop sendet (Push), Instagram-Highlights machen auffindbar (Pull), Tipps und Sonntage der Members laden zum Mitmachen ein (Interaktion). Formate: Sunday in Pictures, Swiss Sunday Explained, My First Sunday.",
+  jansen: "Jede Erstfrage im Q&A bekommt eine Antwort von einem Menschen, denn wer auf den ersten Beitrag eine Antwort bekommt, postet eher wieder (56 statt 44 %). Erfolgssignal: Anteil beantworteter Erstfragen innert 24 h.",
+  defaults: "Fotos erscheinen auf Instagram nur mit aktiver Zustimmung (Opt-in), und die Big-Sunday-Teilnahme ist nie voreingestellt. Voreinstellungen lenken stark, darum entscheidet bei heiklen Fragen jede Person selbst.",
+  ethics: "Höchstens ein Drop pro Woche, Zahlen immer echt, Erinnerungen abwählbar. Dieselben Mechanismen könnten abhängig machen – unser Ziel sind mehr echte Treffen, nicht mehr Zeit am Handy.",
+  brand: "Owned: Instagram, WhatsApp, Drop. Shared: Fotos und Empfehlungen der Members. Earned: SHSG-Buddy-System, International Office. Gemeinsame Rituale machen Mitglieder zu Botschaftern; Alumni empfehlen weiter."
+};
+
 /* ---------- Map-Knoten ---------- */
 /* lane: ig | wa | off  ·  team: true = Core Team trägt hier aktiv bei
    lenses: austausch | wieder | team */
@@ -60,7 +87,7 @@ SC.nodes = {
     lane: "wa", kicker: "ERSTE WOCHE", label: "Willkommen", sub: "Welcomer begrüsst persönlich",
     what: "Nach dem QR-Code ist man Member der WhatsApp-Community mit drei Gruppen: Announcements, Sunday Plans und Q&A. Eine freiwillige Kurzvorstellung genügt.",
     member: "Stellt sich kurz vor (Herkunft, seit wann in der Schweiz, Lieblingssonntag) – freiwillig.",
-    others: "Ein Welcomer begrüsst persönlich und bietet an, zum ersten Treffen gemeinsam hinzugehen.",
+    others: "Ein Welcomer begrüsst persönlich und bietet an, zum ersten Treffen gemeinsam hinzugehen. In Woche 2–4 nach dem Launch Sunday lädt ein Local Host jedes neue Mitglied persönlich zu einem Community Sunday ein.",
     team: "Willkommensnachricht mit Netiquette, angepinnte Regeln, feste Ansprechperson.",
     concepts: ["firstweek", "roles", "governance"], src: "SA F19–20, F24, F28–29",
     lenses: ["austausch", "team"]
@@ -124,7 +151,7 @@ SC.nodes = {
     what: "Wer bleibt, kann Local Host werden: mindestens 3 Big Sundays, mindestens 1 selbst organisierter Community Sunday, respektvolles Verhalten, Gespräch mit dem Team, dann Co-Host.",
     member: "Organisiert mit, begrüsst Neue, vernetzt.",
     others: "Neue haben ein Vorbild, das ihnen ähnlich ist.",
-    team: "Erkennt verlässliche Members, unterstützt mit Eventvorlage, führt in die Rolle ein.",
+    team: "Erkennt verlässliche Members, unterstützt mit Eventvorlage, führt in die Rolle ein. Nach dem ersten Community Sunday als Local Host: Sticker „Local Host“, vor allen überreicht am nächsten Big Sunday, und Vorstellung im Instagram-Highlight „Local Hosts“.",
     concepts: ["roles", "rules10"], src: "SA F19–20, F24",
     lenses: ["wieder", "team"]
   },
@@ -190,7 +217,7 @@ SC.roles = {
     ], src: "SA F10"
   },
   local: {
-    name: "Local Host", gives: "Insider-Tipps, begleitet Sonntage", gets: "internationale Kontakte, neuer Blick auf die Heimat",
+    name: "Local Host", gives: "Insider-Tipps, begleitet Sonntage", gets: "internationale Kontakte, neuer Blick auf die Heimat, Local-Host-Sticker",
     who: "Lokale Studierende und junge Berufstätige",
     personas: [
       ["Lena, 23 · Appenzell · Local", "„Ich will meine Heimat zeigen und dabei selbst internationaler werden.“", "SA F10"]
@@ -273,7 +300,7 @@ SC.kpis = [
   ["Harter Kern beim Start", "10 Locals aus dem Umfeld des Core Teams vor dem Launch; 18–23 aktive Members im Semester", "KP S. 16; bis zu 23 % Creatoren in Communitys unter 5’000 Mitgliedern (Higher Logic 2020)", "Local-Host-Liste, Aktivität in den Gruppen", "Q"],
   ["Erstfragen beantwortet", "≥ 90 % innert 24 h, Median unter 18 h", "Beantwortete Erstbeiträge erhöhen Wiederkehr von 44 auf 56 % (Joyce & Kraut, Gastvortrag Jansen F8); FeverBee: Beteiligung sinkt deutlich, wenn die erste Antwort länger als ca. 18 h dauert", "Monatliche Stichprobe im Q&A", "B"],
   ["Antworten von Mensch zu Mensch", "≥ 70 % der Antworten im Q&A kommen von Members, nicht vom Core Team", "Circle nennt 60–80 % Member-Beiträge als Richtwert, ≥ 70 % ist unser Zielwert; Jansen F11: Antworten von Mensch zu Mensch messen", "Stichprobe im Q&A", "B"],
-  ["Erscheinen nach Anmeldung", "≥ 75 % der Big-Sunday-Anmeldungen erscheinen", "Median No-Show: 17 % bei bezahlten, 28 % bei Gratis-Events, ca. 37 % bei kleinen Gratis-Events mit 10–49 Personen (Malinsky/PheedLoop 2026, 1’070 Events)", "Eventfrog-Anmeldung vs. Anwesenheit", "B"],
+  ["Erscheinen nach Anmeldung", "≥ 75 % der Big-Sunday-Anmeldungen erscheinen", "Big Sundays kosten 5 CHF; Median No-Show: 17 % bei bezahlten, 28 % bei Gratis-Events, ca. 37 % bei kleinen Gratis-Events mit 10–49 Personen (Malinsky/PheedLoop 2026, 1’070 Events)", "Eventfrog-Anmeldung vs. Anwesenheit", "B"],
   ["Wiederkehr", "≥ 40 % der Erstbesuchenden kommen im selben Semester zu einem weiteren Big Sunday", "Im Schnitt kehren nur rund 30 % des Event-Publikums zurück (Freeman, zit. in Hardcastle 2026, PCMA); als Community bewusst darüber", "Eventfrog-Anmeldungen", "B"],
   ["Aktive Members", "≥ 40 % der Members pro Monat mit mindestens einer Aktion (Umfrage, Reaktion, Nachricht)", "Richtwert 40–60 % für Gruppen mit 100–500 Mitgliedern (Community Manager Guide)", "WhatsApp-Umfragen und Gruppenverlauf", "B"],
   ["Neue Local Hosts", "≥ 2 neue Local Hosts aus den eigenen Reihen pro Semester", "Local-Host-Kriterien (3 Big Sundays + 1 eigener Sonntag) sind bei monatlichen Big Sundays im Semester erreichbar (SA F19–20, F24)", "Local-Host-Liste", "S"],
@@ -291,44 +318,45 @@ SC.kpiLinks = [
    n: Map-Knoten · b: Bausteine · s: Demo-Schritte · r: Rollen. Kursfolien am PDF geprüft, Websites am 07.12.2026. */
 SC.evidence = {
   "n:ig": "VL02 F65 · VL03 F10",
-  "n:big": "VL04.1 F28 · VL01 F37 · Clement et al. 2019, S. 227",
-  "n:welcome": "VL01 Aufbau F43 · Sawir et al. 2008",
+  "n:big": "VL04.1 F28 · Sunday Assembly · InterNations Ambassadors",
+  "n:welcome": "Clement et al. 2019, S. 228 · VL01 Aufbau F43 · Sawir et al. 2008",
   "n:qa": "Joyce & Kraut 2006 · FeverBee 2020",
-  "n:drop": "VL03 F49 · Timeleft · Hobson et al. 2018",
-  "n:plans": "VL02 F29 · VL04.1 F14",
+  "n:drop": "VL03 F49 · parkrun · Midnight Runners",
+  "n:plans": "VL02 F29 · Couchsurfing Hangouts",
   "n:sunday": "Back et al. 2008 · Sandstrom & Dunn 2014 · Popp, Brand Communities",
   "n:recap": "VL04.1 F18 · Weinmann et al.",
   "n:pictures": "VL02 F52 · VL04.1 F9",
-  "n:host": "VL02 F13 · VL04.2 F5 · Sunday Assembly",
+  "n:host": "VL04.2 F5 · Harley Owners Group · parkrun-Shirts",
   "n:alumni": "VL03 F17 · VL02 F15",
-  "ring": "VL03 F50 · Hobson et al. 2018 · Timeleft",
+  "ring": "VL03 F50 · Hobson et al. 2018 · parkrun",
   "r:newcomer": "InterNations 2024 · Sawir et al. 2008 · BFS 2025",
   "r:local": "ESN 2017 · Sandstrom & Dunn 2014",
   "r:partner": "VL01 F43 · VL03 F10",
   "b:potenzial": "InterNations 2024 · BFS 2025 · Rogers 2003",
-  "b:bestandteile": "VL01 Aufbau F5 · Hobson et al. 2018",
-  "b:start": "Clement et al. 2019, S. 227 · Back et al. 2008 · VL01 Aufbau F27",
+  "b:bestandteile": "VL01 Aufbau F5 · Harley Owners Group",
+  "b:start": "Clement et al. 2019, S. 228 · Clement et al. 2019, S. 227 · Back et al. 2008",
   "b:technik": "VL02 F29 · VL02 F30 · VL01 Aufbau F6",
   "b:graph": "VL01 Aufbau F40 · Sandstrom & Dunn 2014",
   "b:regeln": "VL02 F24 · VL04.1 F22 · VL04.1 F28",
   "b:management": "VL02 F18 · Ziegele & Heinbach 2021 · VL04.2 F7",
   "b:finanzen": "VL01 F43 · VL04.1 F31 · Sunday Assembly",
   "b:erfolg": "Zerres 2020 · Joyce & Kraut 2006 · FeverBee 2020",
-  "s:drop": "VL03 F49 · Timeleft",
+  "s:drop": "VL03 F49 · Midnight Runners",
   "s:poll": "VL03 F47 · VL04.1 F10",
   "s:qa": "Joyce & Kraut 2006 · FeverBee 2020",
   "s:counter": "VL04.1 F18",
   "s:sunday": "Back et al. 2008 · Sandstrom & Dunn 2014",
   "s:recap": "Weinmann et al. · VL04.1 F9",
-  "s:bigsunday": "VL04.1 F28 · VL01 F37",
-  "s:host": "VL02 F13 · VL04.2 F5",
+  "s:bigsunday": "VL04.1 F28 · Sunday Assembly",
+  "s:host": "VL04.2 F5 · Harley Owners Group",
   "s:still": "VL02 F15",
   "s:explained": "VL02 F52",
+  "s:plans": "Couchsurfing Hangouts",
   "s:ig": "VL01 Aufbau F40 · VL03 F10",
-  "s:form": "VL04.1 F28 · Timeleft",
+  "s:form": "VL04.1 F28",
   "s:mail": "VL02 F30",
-  "s:frog": "Clement et al. 2019, S. 227 · PheedLoop 2026",
-  "s:qr": "VL04.1 F28 · VL01 F37",
+  "s:frog": "PheedLoop 2026 · Clement et al. 2019, S. 227",
+  "s:qr": "VL04.1 F28 · InterNations Ambassadors",
   "s:wa": "VL01 Aufbau F43 · Joyce & Kraut 2006"
 };
 SC.ev = k => (SC.evHTML ? SC.evHTML(SC.evidence[k]) : "");

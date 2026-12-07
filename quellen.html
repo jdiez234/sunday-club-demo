@@ -38,7 +38,9 @@ h2{font-family:var(--mono);font-size:12px;letter-spacing:.12em;font-weight:600;t
       <div class="dec"><h2>Bewusste Festlegungen des Teams</h2>
       <div class="card"><b>Zielgruppe 18–35</b> für alle Mitglieder gemäss SA F8–9, F28. Gegenüber dem Pitch (S. 6) bewusst eingegrenzt, damit sich die Interessen bündeln.</div>
       <div class="card"><b>Sprache der Demos: Englisch</b> (Hausregel, SA F28). Die Pitch-Posts (S. 8) und die Nudge-Texte (SA F11) sind sinngemäss übersetzt.</div>
-      <div class="card"><b>Launch Sunday 5 CHF</b> für Welcome Drink und Snacks, wie in SA F25, F29, F37, weiterentwickelt gegenüber dem Pitch (S. 9). Der Beitritt bleibt gratis.</div>
+      <div class="card"><b>5 CHF pro Big Sunday</b> für Welcome Drink und Snacks über Eventfrog, kostendeckend, wie beim Launch Sunday in SA F25, F29, F37. Der kleine Beitrag senkt No-Shows (Malinsky/PheedLoop 2026). Der Beitritt bleibt gratis.</div>
+      <div class="card"><b>Erste Wochen nach dem Launch Sunday:</b> In Woche 2–4 lädt ein Local Host jedes neue Mitglied persönlich zu einem Community Sunday ein (Clement et al. 2019, S. 228).</div>
+      <div class="card"><b>Local-Host-Sticker:</b> Nach dem ersten Community Sunday als Local Host gibt es den Sticker „Local Host“, vor allen überreicht am nächsten Big Sunday, und eine Vorstellung im Instagram-Highlight „Local Hosts“ (VL04.2 F5). Keine weiteren Stufen.</div>
       <div class="card"><b>Zielwerte</b> sind recherchiert und gesetzt (Baustein „Erfolg & Zielwerte“). Jeder Wert ist markiert als aus den Unterlagen, an einem Benchmark ausgerichtet oder gesetzt.</div>
       <div class="card"><b>Eigene Gruppen</b> gelten als Erfolg (Nordstern). Die Bindung läuft über den Big Sunday, Bring a Buddy und die Einladung zur Local-Host-Rolle (SA F31).</div>
       <div class="card"><b>Look:</b> Pitch-Look mit dem neuen Logo. Die Grundfarbe wechselt von Schwarz zum Logo-Dunkelblau #16213E, das Rot zum Logo-Rot #E8432E. Creme, Gold und Seeblau bleiben wie im Pitch.</div></div>
@@ -86,7 +88,7 @@ const TY = {community:"Referenz-Community", study:"Studie", data:"Daten", lit:"K
 const order = ["community","study","lit","data"];
 const R = Object.entries(SC.refs).filter(([k,r]) => r.type !== "own").sort((a,b) => order.indexOf(a[1].type) - order.indexOf(b[1].type));
 document.getElementById("reg").innerHTML = `<div class="reg">` + R.map(([k,r]) =>
-  `<div class="card">${SC.refChip(r.short, k, "")}<span class="ty">${TY[r.type]}</span>${r.url ? ` · <a class="ext" href="${SC.esc(r.url)}" target="_blank" rel="noopener">Link ↗</a>` : ""}</div>`).join("") +
+  `<div class="card">${SC.refChip(r.short, k, "")}<span class="ty">${TY[r.type]}${r.sec ? " · sekundär" : ""}</span>${r.url ? ` · <a class="ext" href="${SC.esc(r.url)}" target="_blank" rel="noopener">Link ↗</a>` : ""}</div>`).join("") +
   `<div class="card">Kursfolien: ${["VL01 F48","VL01 Aufbau F27","VL02 F66","VL03 F50","VL04.1 F28","VL04.2 F5","VL04.3 F15","Jansen F8"].map(s => SC.srcHTML(s)).join(" · ")}</div></div>`;
 </script>
 </body>

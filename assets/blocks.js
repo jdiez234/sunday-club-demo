@@ -67,10 +67,10 @@
       html: () => tbl(["Phase", "Was passiert", "Quelle"], [
           ["1 · Awareness (Pre-Launch)", "10 Locals aus dem Umfeld des Core Teams gewinnen, 20 Tipps vorproduzieren, Instagram aufbauen, Treffpunkt und Route festlegen, SHSG-Buddy-System und International Office als Multiplikatoren", "KP S. 16 · SA F25"],
           ["2 · Connect (Launch Sunday = erster Big Sunday)", "In der Welcome Week, 10:30–14:00: Treffpunkt unter der Uhr am Bahnhof, Spaziergang in Kleingruppen zu den Drei Weieren, Zmorge-Picknick mit Zopf, Vorstellung und QR-Code → WhatsApp-Community, Gruppenfoto. 40 Plätze über Eventfrog, 5 CHF für Welcome Drink und Snacks; noch ohne Partner, kostendeckend", "SA F25"],
-          ["3 · Activate (erste Wochen)", "Erster Drop am folgenden Samstag; das Core Team stösst in den ersten vier Wochen die Sonntage selbst an, bis Members übernehmen; nach einem Monat der nächste Big Sunday", "KP S. 16 · SA F25"],
+          ["3 · Activate (erste Wochen)", "Erster Drop am folgenden Samstag; das Core Team stösst in den ersten vier Wochen die Sonntage selbst an, bis Members übernehmen. In Woche 2–4 lädt ein Local Host jedes neue Mitglied persönlich zu einem Community Sunday ein, damit niemand nach dem ersten Treffen wieder abspringt. Nach einem Monat der nächste Big Sunday", "KP S. 16 · SA F25 · Clement et al. 2019, S. 228"],
           ["Ziel", "Jeden Sonntag mindestens ein Treffen ohne das Core Team", "SA F31"]]) +
         `<p class="what" style="font-size:15px;margin-top:12px">Gegen den Pinguin-Effekt (niemand springt zuerst) sind beim Launch Freunde und Bekannte des Teams als erste Locals dabei. <span class="src">SA F25 · Clement 2019</span></p>
-        <p class="src">Der Launch Sunday kostet 5 CHF für Welcome Drink und Snacks (SA F25). Der Beitritt zur Community bleibt gratis.</p>`,
+        <p class="src">Jeder Big Sunday, auch der Launch Sunday, kostet 5 CHF für Welcome Drink und Snacks (SA F25). Der Beitritt zur Community bleibt gratis.</p>`,
       concepts: ["mass", "proof"]
     },
     technik: {
@@ -131,9 +131,9 @@
     },
     finanzen: {
       t: "Marketing & Finanzierung", k: "Kommerzialisierung", q: "VL04.3 F15, F19",
-      html: () => `<p class="what">Sunday Club ist non-profit: Der Beitritt bleibt gratis, Events sind nur kostendeckend, und es gibt nie Werbung im Chat.</p>` +
+      html: () => `<p class="what">Sunday Club ist non-profit: Der Beitritt bleibt gratis, Big Sundays kosten kostendeckend 5 CHF, und es gibt nie Werbung im Chat.</p>` +
         tbl(["Weg", "Sunday Club", "Eignung"], [
-          ["Veranstaltungen", "Ticket nur, wenn Kosten anfallen: kostendeckender Beitrag pro Event über Eventfrog, z. B. Launch Sunday 5 CHF (40 × 5 CHF = 200 CHF für Zopf, Getränke, Snacks)", "passt"],
+          ["Veranstaltungen", "Jeder Big Sunday kostet 5 CHF über Eventfrog, kostendeckend für Welcome Drink und Snacks (z. B. Launch Sunday: 40 × 5 CHF = 200 CHF für Zopf, Getränke, Snacks). Der kleine Beitrag senkt No-Shows: Median 17 % bei bezahlten, 28 % bei Gratis-Events (Malinsky/PheedLoop 2026)", "passt"],
           ["Sponsoring", "Lokale Partner tragen Sachleistungen bei: Ort, Rabatt oder Programm für einen Big Sunday", "ergänzend"],
           ["Eigene Produkte, Lizenz", "Sticker und Tote Bag zum Selbstkostenpreis; das Format für weitere Schweizer Städte", "am Rand"],
           ["Mitgliedschaft", "Bewusst kein Mitgliederbeitrag", "nicht vorgesehen"],

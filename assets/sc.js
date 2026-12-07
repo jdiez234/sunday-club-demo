@@ -73,7 +73,7 @@
     for (const n of Object.values(SC.nodes)) n.concepts.forEach(c => (where[c] = where[c] || []).push("Map: " + n.label));
     for (const st of SC.steps) st.concepts.forEach(c => (where[c] = where[c] || []).push("Demo: " + st.title));
     SC.openDrawer(`<div class="kick">Für unser Team</div><h2>Kurskonzepte im Design</h2>
-      <p class="what">Jedes Konzept mit Folie, Anwendung und Stelle im System.</p>` +
+      <p class="what">Jedes Konzept erklärt an dem, was Sunday Club tut, mit Folie und Stelle im System.</p>` +
       Object.keys(SC.concepts).map(id => SC.conceptHTML(id).replace(/<\/div>$/,
         `<p class="src" style="color:#2F5FA8">Im System: ${esc([...new Set(where[id] || [])].join(" · ") || "–")}</p></div>`)).join(""));
   };
@@ -114,7 +114,7 @@
   SC.conceptHTML = id => {
     const c = SC.concepts[id];
     return `<div class="concept"><div class="h"><strong>${esc(c.name)}</strong><span class="cchip">${esc(c.slide)}</span></div>
-      <p>${esc(c.core)}</p><p><i>Bei uns:</i> ${esc(c.how)}</p><p class="src">Konzept: ${esc(c.src)}</p></div>`;
+      <p>${esc((SC.conceptText || {})[id] || c.how)}</p><p class="src">Konzept: ${esc(c.src)}</p></div>`;
   };
-  SC.conceptsHTML = ids => `<h3>Kurskonzept · Wie · Folie</h3>` + ids.map(SC.conceptHTML).join("");
+  SC.conceptsHTML = ids => `<h3>Kurskonzepte bei uns · Folie</h3>` + ids.map(SC.conceptHTML).join("");
 })();

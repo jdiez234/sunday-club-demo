@@ -79,6 +79,7 @@
 .ef .going i span{width:22px;height:22px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;font-style:normal}
 .ef .tk{border:1.5px solid #ddd;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin-bottom:8px}
 .ef .tk small{display:block;color:#777;font-size:11.5px;margin-top:2px}
+.ef .tk>b{white-space:nowrap;margin-left:10px}
 .ef .fld{border:1px solid #dbdbdb;border-radius:10px;padding:9px 12px;font-size:13.5px;margin-bottom:8px;display:flex;justify-content:space-between}
 .ef .fld span{color:#737373}
 .ticket{margin:18px 16px;border:2px dashed var(--ink);border-radius:16px;padding:18px;text-align:center;background:var(--cream-2)}
@@ -212,7 +213,7 @@ const steps = [
     hint:"Melde Daniel auf Eventfrog an.", doneText:"Angemeldet – das Ticket kommt per E-Mail.",
     member:"Daniel meldet sich an und sieht, wer schon zugesagt hat.",
     others:"Lena, Aiko und andere sind schon angemeldet – Daniel geht nicht als Erster ins Wasser.",
-    team:"Ticket nur, wenn Kosten anfallen (z. B. Launch Sunday 5 CHF). Die Teilnehmerliste dient der Planung mit dem Partner.",
+    team:"Jeder Big Sunday kostet 5 CHF für Welcome Drink und Snacks, kostendeckend; der Beitritt bleibt gratis. Ein kleiner Beitrag senkt No-Shows (Median 17 % bezahlt vs. 28 % gratis, Malinsky/PheedLoop 2026). Die Teilnehmerliste dient der Planung mit dem Partner.",
     concepts:["proof","mass"], src:"SA F17–18, F25 · Mailchimp-Beispiel des Teams",
     enter(){ S.view="frog"; S.reg=false; }, async complete(live){ if(live) await E.sleep(500); S.reg=true; S.daniel="Registered"; } },
   { id:"qr", time:"5 · Vor Ort", where:"Big Sunday", title:"QR-Code am Big Sunday",
@@ -302,7 +303,7 @@ function scrFrog(){
     <div class="hero">EVENT REGISTRATION · EVENTFROG</div><div class="in">
     <h5>${BIG.title}</h5><div class="meta">📅 ${BIG.when}<br>📍 ${BIG.where}<br>Organised by Sunday Club</div>
     <div class="going">${SC.ctag(["proof"],"top:-14px;right:0")}<i><span style="background:#D35400;margin-left:0">L</span><span style="background:#C0392B">A</span><span style="background:#2F5FA8">J</span></i>Lena, Aiko and 16 others are going</div>
-    <div class="tk"><div><b>Big Sunday ticket</b><small>By the community, for the community</small></div><b>CHF 0</b></div>
+    <div class="tk"><div><b>Big Sunday ticket</b><small>Welcome drink &amp; snacks · by the community, for the community</small></div><b>CHF 5</b></div>
     <div class="fld">Name <span>Daniel S.</span></div><div class="fld">Email <span>daniel@example.com</span></div>
     <button class="btnr${tapIf(E.cur().id==="frog")}" data-act="frog">Register</button></div></div>`;
 }
