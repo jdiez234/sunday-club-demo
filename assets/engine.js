@@ -22,10 +22,11 @@ SC.engine = function (cfg) {
       <h2>${esc(st.title || d.title)}</h2>
       <div>${(d.tags || []).map(t => `<span class="tag ${t}">${t === "austausch" ? "AUSTAUSCH UNTER MITGLIEDERN" : "WIEDERKOMMEN"}</span>`).join("")}</div>
       <div class="rows" style="margin-top:12px">
-        <div class="row m"><b>Mateo tut</b><span>${esc(st.member || d.member)}</span></div>
+        <div class="row m"><b>${esc(cfg.who || "Mateo")} tut</b><span>${esc(st.member || d.member)}</span></div>
         <div class="row o"><b>Andere reagieren</b><span>${esc(st.others || d.others)}</span></div>
         <div class="row t"><b>Unser Team</b><span>${esc(st.team || d.team)}</span></div></div>
       ${hint}
+      ${cfg.extra ? cfg.extra() : ""}
       ${last && E.done && cfg.finale ? `<div class="fin">${cfg.finale}</div>` : ""}
       <div class="tconcepts team-only flex">${(st.concepts || d.concepts).map(SC.conceptHTML).join("")}</div>
       <div class="nav">
@@ -66,7 +67,7 @@ SC.engine = function (cfg) {
   E.cur = () => cfg.steps[E.i];
   E.live = () => !E.busy || true;
   addEventListener("keydown", e => {
-    if (e.target.closest("input,textarea")) return;
+    if (e.target.closest("input,textarea,select")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); (E.done || !cfg.steps[E.i].hint) ? go(E.i + 1) : act(); }
     if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(E.i - 1); }
   });

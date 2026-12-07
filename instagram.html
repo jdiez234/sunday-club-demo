@@ -191,7 +191,7 @@ const POSTS = {
     cap:"My First Sunday 🇮🇹 Sofia on her first Sunday in St. Gallen – before and after. What was yours like? Tell us in three sentences 👇"},
   explained: {cc:["soc"], loc:"St. Gallen", slides:["exp1","exp2","exp3"], when:()=>"5 days ago",
     cap:"Swiss Sunday Explained 🇨🇭 Lena answers the question every newcomer asks. Save it for your first Sunday ⌑"},
-  two: {cc:["graph"], loc:"St. Gallen", slides:["two1","two2"], when:()=>"1 week ago",
+  two: {cc:["storytelling"], loc:"St. Gallen", slides:["two1","two2"], when:()=>"1 week ago",
     cap:"Two Sundays, one city. Mateo and Lena on what Sunday means at home. How do you spend yours?"},
   hosts: {cc:["roles"], loc:"St. Gallen", slides:["hosts"], when:()=>"2 weeks ago",
     cap:"Meet our Local Hosts 👋 Members who organise Big Sundays with us. Say hi at the next Big Sunday!"}
@@ -238,7 +238,7 @@ const STEPS = [
     member:"Mateo sieht den Drop-Post und blättert durch die Karten.",
     others:"Auch Follower ohne Mitgliedschaft sehen die Tipps. Der Weg in die Community führt über den Big Sunday.",
     team:"Zeigt den Drop öffentlich als Schaufenster. Umfrage und Verabredung laufen privat in WhatsApp.",
-    src:"Pitch S. 7, 8, 10 · SA F25, F37, F52",
+    src:"SA F25, F37, F52",
     enter(){ S.view="feed"; S.postTop="drop"; S.ps.drop=0; S.time="18:00"; },
     async complete(live){ S.ps.drop=2; } },
   { id:"profile", hint:"Öffne das Profil (Name über dem Post), dann das Highlight „Give & Take“ und tippe dich durch die drei Karten.", expect:"hl-give",

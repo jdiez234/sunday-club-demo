@@ -2,9 +2,10 @@
 (function () {
   const PAGES = [
     ["index.html", "System-Map", "1"],
-    ["wochenende.html", "Mateos Wochenende", "2"],
-    ["whatsapp.html", "WhatsApp", "3"],
-    ["instagram.html", "Instagram", "4"]
+    ["anmeldung.html", "Anmeldung", "2"],
+    ["wochenende.html", "Mateos Wochenende", "3"],
+    ["whatsapp.html", "WhatsApp", "4"],
+    ["instagram.html", "Instagram", "5"]
   ];
   SC.mark = '<img class="lg" src="assets/logo.png" alt="">';
 
@@ -60,7 +61,7 @@
     set(saved);
     btn.addEventListener("click", () => set(!document.body.classList.contains("team")));
     addEventListener("keydown", e => {
-      if (e.target.closest("input,textarea")) return;
+      if (e.target.closest("input,textarea,select")) return;
       if (e.key === "t" || e.key === "T") set(!document.body.classList.contains("team"));
       if (e.key === "Escape") SC.closeDrawer();
     });
