@@ -144,12 +144,12 @@ const PEOPLE = {
   aiko:{n:"Aiko",c:"#C0392B"}, sofia:{n:"Sofia",c:"#D35400"}, me:{n:"Mateo",c:"#000"}
 };
 const GROUPS = {
-  ann:{n:"Announcements",ic:"📣",sub:"Sunday Club St. Gallen · Team und Hosts posten"},
+  ann:{n:"Announcements",ic:"📣",sub:"Sunday Club St. Gallen · Team und Local Hosts posten"},
   plans:{n:"Sunday Plans",ic:"🗓️",sub:"Sunday Club St. Gallen · Members verabreden sich"},
   qa:{n:"Q&A",ic:"💬",sub:"Sunday Club St. Gallen · Fragen & Antworten"},
   dm:{n:"Sunday Club Team",ic:"",sub:"Direct message · confidential",dm:true}
 };
-/* Gruppenbeschreibungen mit Netiquette (GD 2.7 „Netiquette in jeder Gruppenbeschreibung“, 3.1, 3.3; Hausregeln KP S. 15) */
+/* Gruppenbeschreibungen mit Netiquette (SA F18–21 „Netiquette in jeder Gruppenbeschreibung“, 3.1, 3.3; Hausregeln KP S. 15) */
 const INFO = {
   ann:"One-to-many: the Sunday Drop every Saturday at 18:00, Big Sunday dates and recaps. Only the team and hosts post here – everyone can react and vote.",
   plans:"Propose your own Sunday: What · When · Meeting point. Everyone can join, members can bring a buddy. Community Sundays are organised by members on their own responsibility.",
@@ -162,7 +162,7 @@ function reset(){
        lastDay:{}, banner:false, notif:null, draft:"", draftImg:null, chips:[], typing:null, polls:{}, info:null};
   uid = 0; seed();
 }
-/* ---------- Verlauf vor dem Wochenende (illustrativ, Inhalte nach GD 1.1, 2.7, 3.1, 3.3, 6.5) ---------- */
+/* ---------- Verlauf vor dem Wochenende (illustrativ, Inhalte nach SA F3, F18–22, F24–25, F35) ---------- */
 const WELCOME = `☀️ <b>Welcome to Sunday Club St. Gallen!</b>
 Great to meet you at the Big Sunday. Here's how it works:
 📣 <b>Announcements</b> – the Sunday Drop every Saturday at 18:00
@@ -217,7 +217,7 @@ function send(chat){
   add(chat, {from:"me", text:S.draft, img:S.draftImg}); S.draft = ""; S.draftImg = null;
 }
 
-/* ---------- Inhalte (Pitch S. 5, 8 · GD 6.5; übersetzt ins Englische, Entscheidung 06.12.2026) ---------- */
+/* ---------- Inhalte (Pitch S. 5, 8 · SA F35; übersetzt ins Englische, Entscheidung 06.12.2026) ---------- */
 const DROP7 = `☀️ <b>SUNDAY DROP #04</b> · SAT 18:00
 <b>Tomorrow's on.</b>
 1  Zmorge at Gallusplatz
@@ -289,9 +289,9 @@ const STEPS = [
     async complete(){} },
   { id:"host", extra:true, time:"Mitte Nov.", where:"WhatsApp · Nachricht vom Kernteam", title:"Einladung zum Co-Host",
     member:"Mateo war an drei Big Sundays und hat einen eigenen Community Sunday organisiert. Das Team fragt ihn persönlich, ob er mitorganisieren möchte.",
-    others:"Keine Punkte, kein Ranking: Die Rolle wächst mit dem, was man beiträgt. Hosts sind Vorbilder für neue Members.",
-    team:"Erkennt verlässliche Members, lädt zum Kennenlerngespräch ein und organisiert den ersten Big Sunday gemeinsam mit dem neuen Host.",
-    concepts:["roles","ikea"], src:"GD 2.7 (Upgrade zum Host) · VL02 F13–15", tags:["wieder"],
+    others:"Keine Punkte, kein Ranking: Die Rolle wächst mit dem, was man beiträgt. Local Hosts sind Vorbilder für neue Members.",
+    team:"Erkennt verlässliche Members, lädt zum Kennenlerngespräch ein und organisiert den ersten Big Sunday gemeinsam mit dem neuen Local Host.",
+    concepts:["roles","ikea"], src:"SA F18–21 (Upgrade zum Local Host) · VL02 F13–15", tags:["wieder"],
     hint:"Öffne die Nachricht vom Team und tippe auf „Yes, let's talk!“.", expect:"chip:host", openHint:"dm",
     doneText:"Nächster Schritt: Kennenlerngespräch, dann Co-Host mit dem Kernteam.",
     enter(){ S.day="Mid-November"; S.time="12:15"; S.chat="home"; S.chips=[];
@@ -304,7 +304,7 @@ const STEPS = [
     member:"Mateos Austauschsemester endet. In der Semesterumfrage gibt er an, dass er wegzieht.",
     others:"Wer weggezogen ist, wird Alumni: bleibt in Announcements, empfiehlt den Club weiter und kann vom Team gezielt gefragt werden.",
     team:"Fragt zweimal im Jahr per Umfrage nach. Niemand wird allein wegen Inaktivität entfernt.",
-    concepts:["roles","brand"], src:"GD 2.7 (Alumni) · VL02 F15", tags:[],
+    concepts:["roles","brand"], src:"SA F18–21 (Alumni) · VL02 F15", tags:[],
     hint:"Beantworte die Umfrage „Are you still around in St. Gallen?“.", expect:"vote:still",
     doneText:"Wer bleibt, bleibt Member. Wer wegzieht, wird Alumni und liest weiter mit.",
     enter(){ S.day="End of semester"; S.time="18:00"; S.chat="ann"; S.chips=[]; S.banner=null;
@@ -321,7 +321,7 @@ function chip(id){
 
 /* ---------- Rendering ---------- */
 const scr = document.getElementById("screen");
-/* Freiwillige Kurzvorstellung (GD 2.7: Herkunft, seit wann in der Schweiz, Lieblings-Sonntagsaktivität; Personas GD 2.5) */
+/* Freiwillige Kurzvorstellung (SA F18–21: Herkunft, seit wann in der Schweiz, Lieblings-Sonntagsaktivität; Personas SA F13–14) */
 const INTRO = { lena:"From Appenzell · Local, studying at HSG · Favourite Sunday: hiking – I know every trail around here.",
   sofia:"From Milan · Exchange semester at HSG since September · Favourite Sunday: a long lunch with friends.",
   aiko:"From Tokyo · in St. Gallen for my Master's at HSG · Favourite Sunday: something calm, ideally outdoors.",
@@ -364,19 +364,19 @@ function render(){
     if (S.banner) h += `<button class="banner" data-open="${S.banner.g}"><span class="ic">✆</span><span><b>${esc(S.banner.t)}</b><span>${esc(S.banner.x)}</span></span></button>`;
   } else if (S.chat==="offline"){
     h += `<div class="offline"><div class="clock">10:00</div><div class="ill">${SC.illus.zmorge}</div>
-      <b>Handy weg. Der Sonntag passiert offline.</b>
-      <p>Zmorge am Gallusplatz mit 8 Leuten, darunter Aiko. Um 13:00 mit Lena, Jonas und Begleitung auf den Freudenberg.</p>
+      <b>Phone away. Sunday happens offline.</b>
+      <p>Zmorge at Gallusplatz with 8 people, including Aiko. At 13:00 four more join for the walk up the Freudenberg with Lena and Jonas.</p>
       <span class="sticker gold">Sunntig = Sunday</span></div>`;
   } else {
     const G = GROUPS[S.chat];
-    h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Zurück">‹</button><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><button class="ttl" ${G.dm?"":`data-info="${S.chat}"`}><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></button></div>`;
+    h += `<div class="wa-head"><button class="back" data-open="home" aria-label="Back">‹</button><span class="av ${G.dm?"cav":"gav"}">${G.dm?SC.mark:G.ic}</span><button class="ttl" ${G.dm?"":`data-info="${S.chat}"`}><span class="nm">${G.n}</span><span class="sub" style="display:block">${G.sub}</span></button></div>`;
     h += `<div class="chat" id="chat">${S.msgs[S.chat].map(m=>msgHTML(m,S.chat)).join("")}
       ${S.typing && S.typing.chat===S.chat ? `<div class="typing">${PEOPLE[S.typing.who].n} is typing<i></i><i></i><i></i></div>`:""}</div>`;
     if (S.chat==="ann") h += `<div class="adminonly">Only admins and hosts can send messages</div>`;
     else {
       if (S.chips.length) h += `<div class="chips">${S.chips.map(c=>`<button class="chip${cur.expect==="chip:"+c.id?" tap":""}" data-chip="${c.id}">${esc(c.t)}</button>`).join("")}</div>`;
       h += `<div class="compose"><div class="in${S.draft?"":" ph"}">${S.draftImg?`<span class="att">${SC.illus[S.draftImg]}</span>`:""}${S.draft?esc(S.draft):"Message"}</div>
-        <button class="send${cur.expect==="send"&&S.draft?" tap":""}" data-send ${S.draft?"":"disabled"} aria-label="Senden">➤</button></div>`;
+        <button class="send${cur.expect==="send"&&S.draft?" tap":""}" data-send ${S.draft?"":"disabled"} aria-label="Send">➤</button></div>`;
     }
   }
   if (S.prof){ const P=PEOPLE[S.prof], I=INTRO[S.prof];
@@ -430,7 +430,7 @@ scr.addEventListener("click", e=>{
 reset();
 const E = SC.engine({ steps:STEPS, reset(){ reset(); seen = new Set(); }, render,
   extraLabel:"Später im Semester",
-  finale:"<b>Ein ganzer Lebenszyklus.</b> Vom QR-Code am Big Sunday über Drops und eigene Sonntage bis zur Host-Einladung und zum Alumni-Status. Mateo bleibt verbunden – und mit der nächsten Kohorte beginnt der Kreis neu.",
+  finale:"<b>Ein ganzer Lebenszyklus.</b> Vom QR-Code am Big Sunday über Drops und eigene Sonntage bis zur Local-Host-Einladung und zum Alumni-Status. Mateo bleibt verbunden – und mit der nächsten Kohorte beginnt der Kreis neu.",
   lastLinks:`<a class="next" href="instagram.html" style="background:var(--red);color:var(--cream-2)">Weiter zu Instagram ›</a><a href="index.html">Zur Map</a>` });
 </script>
 </body>

@@ -103,7 +103,7 @@ svg.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
       <button class="role" data-role="newcomer"><span class="av" style="background:var(--sky)">N</span><span><b>Newcomer</b><span>gibt <i>Neugier, Perspektiven</i> · bekommt <i>Zugang, Zugehörigkeit</i></span></span></button>
       <button class="role" data-role="local"><span class="av" style="background:var(--gold)">L</span><span><b>Local Host</b><span>gibt <i>Insider-Tipps, Sonntage</i> · bekommt <i>internationale Kontakte</i></span></span></button>
       <button class="role" data-role="partner"><span class="av" style="background:var(--cream-2)">P</span><span><b>Partner</b><span>gibt <i>Ort, Rabatt, Programm</i> · bekommt <i>neue Gäste</i></span></span></button>
-      <div class="agenote">Mitglieder 18–35 · Partner kooperieren, sind keine Mitglieder <span class="src">· Pitch S. 6 · GD 1.4</span></div>
+      <div class="agenote">Mitglieder 18–35 · Partner kooperieren, sind keine Mitglieder <span class="src">· SA F4, F8–9</span></div>
     </div>
     <div class="north">
       <div class="kick">Unser Ziel</div>
@@ -218,8 +218,8 @@ document.getElementById("ringlab").addEventListener("click",()=>{
       <div class="row m"><b>Trigger</b><span>Sunday Drop jeden Samstag um 18:00 (extern); „Was mach ich am Sonntag?“ (intern)</span></div>
       <div class="row o"><b>Handlung</b><span>Zusage per Klick in der Umfrage, „Wer kommt mit?“</span></div>
       <div class="row t"><b>Belohnung</b><span>Variabel: jedes Mal neue Leute und Orte</span></div>
-      <div class="row m"><b>Investment</b><span>Fotos und Tipps teilen, Sonntage organisieren, später Host werden</span></div>
-    </div><p class="src">Quelle: KP S. 16 · GD 6.5 · Pitch S. 5</p>${SC.conceptsHTML(["hook","fogg","ethics"])}`);
+      <div class="row m"><b>Investment</b><span>Fotos und Tipps teilen, Sonntage organisieren, später Local Host werden</span></div>
+    </div><p class="src">Quelle: KP S. 16 · SA F35 · Pitch S. 5</p>${SC.conceptsHTML(["hook","fogg","ethics"])}`);
 });
 
 /* Drawer: Rollen & Personas */
@@ -229,7 +229,7 @@ document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{
     <div class="rows"><div class="row o"><b>Gibt</b><span>${esc(r.gives)}</span></div><div class="row m"><b>Bekommt</b><span>${esc(r.gets)}</span></div></div>
     <h3 style="color:var(--red)">Personas</h3>
     ${r.personas.map(([n,q,src])=>`<div class="concept" style="border-color:var(--ink)"><div class="h"><strong>${esc(n)}</strong></div><p>${esc(q)}</p><p class="src">${esc(src)}</p></div>`).join("")}
-    <p class="src" style="margin-top:12px">Quelle: ${esc(r.src)}${b.dataset.role!=="partner"?" · Altersspanne 18–35 gemäss GD, geschärft gegenüber Pitch (Entscheidung 06.12.2026)":""}</p>
+    <p class="src" style="margin-top:12px">Quelle: ${esc(r.src)}${b.dataset.role!=="partner"?" · Altersspanne 18–35 gemäss SA F8–9":""}</p>
     ${SC.conceptsHTML(["recip","mass"])}`);
 }));
 
