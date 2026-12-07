@@ -29,6 +29,7 @@ SC.engine = function (cfg) {
       ${cfg.extra ? cfg.extra() : ""}
       ${last && E.done && cfg.finale ? `<div class="fin">${cfg.finale}</div>` : ""}
       <div class="tconcepts team-only flex">${(st.concepts || d.concepts).map(SC.conceptHTML).join("")}</div>
+      ${SC.ev("s:" + st.id)}
       <div class="nav">
         <button class="prev" ${E.i === 0 ? "disabled" : ""}>‹ Zurück</button>
         ${last && E.done ? cfg.lastLinks : `<button class="next">${E.done || !st.hint ? "Weiter ›" : "Für mich tippen ▸"}</button>`}

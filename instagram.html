@@ -156,13 +156,14 @@
 </div>
 <script src="assets/data.js"></script>
 <script src="assets/sc.js"></script>
+<script src="assets/refs.js"></script>
 <script src="assets/illus.js"></script>
 <script src="assets/engine.js"></script>
 <script>
 SC.header("instagram.html");
 const esc = SC.esc;
 
-/* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) · Formate SA F54 (My First Sunday, Swiss Sunday Explained, Sunday in Pictures, Perspektivwechsel) */
+/* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) · Formate SA F29 (My First Sunday, Swiss Sunday Explained, Sunday in Pictures, Perspektivwechsel) */
 const tile = (cls, tk, h, p, extra) => `<div class="tile ${cls}"><span class="tk">${tk}</span><h3>${h}</h3>${extra||""}${p?`<p>${p}</p>`:""}</div>`;
 const photo = k => `<div class="tile photo">${SC.illus[k].replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}</div>`;
 const T = {
@@ -198,7 +199,7 @@ const POSTS = {
 };
 const GRID = [["drop1","drop"],["drop2","drop"],["olma","olma"],["pics","pics"],["first1","first"],["exp1","explained"],["two1","two"],["hosts","hosts"],["drop3","drop"]];
 
-/* Highlights (SA F54: Pull über Highlights; Interaktion über Umfragen und Fragen in Stories, VL02 F65) */
+/* Highlights (SA F29: Pull über Highlights; Interaktion über Umfragen und Fragen in Stories, VL02 F65) */
 const STORY = {
   explained: {n:"Swiss Sunday Explained", cc:["storytelling"], frames:[
     {cls:"sky", tk:"SWISS SUNDAY EXPLAINED", h:"Why is everything closed on Sunday?", poll:{q:"Did this surprise you on your first Sunday?", o:["Yes! 😮","Not really"], pct:[81,19]}},
@@ -238,7 +239,7 @@ const STEPS = [
     member:"Mateo sieht den Drop-Post und blättert durch die Karten.",
     others:"Auch Follower ohne Mitgliedschaft sehen die Tipps. Der Weg in die Community führt über den Big Sunday.",
     team:"Zeigt den Drop öffentlich als Schaufenster. Umfrage und Verabredung laufen privat in WhatsApp.",
-    src:"SA F25, F37, F52",
+    src:"SA F18, F28",
     enter(){ S.view="feed"; S.postTop="drop"; S.ps.drop=0; S.time="18:00"; },
     async complete(live){ S.ps.drop=2; } },
   { id:"profile", hint:"Öffne das Profil (Name über dem Post), dann das Highlight „Give & Take“ und tippe dich durch die drei Karten.", expect:"hl-give",
@@ -261,7 +262,7 @@ const STEPS = [
     member:"Mateo öffnet das Highlight und stimmt in der Story-Umfrage ab.",
     others:"Auch Follower ohne Mitgliedschaft lernen mit: Wissen über Schweizer Sonntage ist frei zugänglich. Lena erklärt als Local.",
     team:"Lässt Locals Rituale erklären (informatives Storytelling) und nutzt Umfragen in Stories für Interaktion.",
-    concepts:["storytelling","soc"], src:"SA F5, F54 · VL02 F49–52, F65", tags:[],
+    concepts:["storytelling","soc"], src:"SA F3, F29 · VL02 F49–52, F65", tags:[],
     hint:"Öffne im Profil das Highlight „Swiss Sunday Explained“ und stimme in der Umfrage ab.", expect:"story-poll",
     doneText:"Push, Pull, Interaktion: Das Highlight bleibt zum Nachschlagen, die Umfrage lädt zum Mitmachen ein.",
     enter(){ S.view="profile"; S.story=null; S.sheet=null; S.time="20:15"; S.day="Thu"; S.spoll=null; },
@@ -271,7 +272,7 @@ const STEPS = [
     member:"Mateo antwortet auf die Frage in der Story und erzählt in drei Sätzen seinen ersten Sonntag.",
     others:"Andere Newcomer sehen: Allen ging es am Anfang gleich. Das senkt die Einstiegshürde.",
     team:"Sammelt die Geschichten und macht mit Zustimmung den nächsten „My First Sunday“-Beitrag daraus – bewusst mit Mitgliedern aus vielen Ländern.",
-    concepts:["storytelling","ikea"], src:"SA F54 (emotionales Storytelling) · VL02 F65", tags:["wieder"],
+    concepts:["storytelling","ikea"], src:"SA F29 (emotionales Storytelling) · VL02 F65", tags:["wieder"],
     hint:"Öffne das Highlight „My First Sunday“, tippe bis zur letzten Karte und sende die vorbereitete Antwort.", expect:"story-reply",
     doneText:"Aus Mateos Antwort kann der nächste Beitrag werden – nur mit seiner Zustimmung.",
     enter(){ S.view="profile"; S.story=null; S.sheet=null; S.time="21:00"; S.replied=false; },

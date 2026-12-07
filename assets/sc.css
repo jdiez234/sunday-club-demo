@@ -102,3 +102,29 @@ body.team .ctag{display:inline-flex}
 .ctag.al::after{left:12px;right:auto}
 .ctag{color:#fff!important;font-size:10.5px!important}
 .ctag small{color:inherit!important;font-size:9.5px!important;display:inline!important}
+
+/* ---------- Quellen-Chips und Popover ---------- */
+button.ref{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:0 1px;margin:0;border-bottom:1px dotted currentColor;border-radius:2px;cursor:pointer;text-align:inherit;line-height:inherit;white-space:normal}
+button.ref:hover,button.ref[aria-expanded=true]{color:#2F5FA8;background:rgba(47,95,168,.1);border-bottom-color:#2F5FA8}
+.cchip button.ref{color:#fff;border-bottom-color:rgba(255,255,255,.6)}
+.cchip button.ref:hover,.cchip button.ref[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.18)}
+.ev{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0 2px}
+.ev .evl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-right:2px}
+button.ref.evc{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.3}
+button.ref.evc:hover,button.ref.evc[aria-expanded=true]{border-color:#2F5FA8;color:#2F5FA8;background:#fff}
+.refpop{position:absolute;z-index:80;width:340px;background:var(--paper);border:1.5px solid var(--ink);border-radius:10px;padding:11px 14px 12px;box-shadow:0 8px 24px rgba(22,33,62,.22);font-family:var(--sans);color:var(--ink);text-align:left;letter-spacing:0;white-space:normal}
+.refpop[hidden]{display:none}
+.refpop .rk{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#2F5FA8}
+.refpop .rt{font-size:15px;font-weight:800;line-height:1.25;margin:3px 0 4px}
+.refpop .rl{list-style:none;margin:4px 0 6px;display:grid;gap:3px}
+.refpop .rl li{font-size:12.5px;line-height:1.35;display:grid;grid-template-columns:34px 1fr;gap:4px}
+.refpop .rl b{font-family:var(--mono);font-size:11px;color:var(--muted);padding-top:1px}
+.refpop .rf{font-size:13px;line-height:1.42;color:var(--ink-2);margin:4px 0}
+.refpop .rc{font-family:var(--mono);font-size:10px;line-height:1.45;color:var(--muted);margin-top:6px}
+.refpop .ru{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:700;color:#2F5FA8;text-decoration:none}
+.refpop .ru:hover{text-decoration:underline}
+.explain .nav .src button.ref,.explain button.ref{font:inherit;font-weight:inherit;font-size:inherit;white-space:normal;padding:0 1px;border:0;border-bottom:1px dotted currentColor;border-radius:2px;background:none;box-shadow:none;color:inherit;text-decoration:none}
+.explain .nav .src button.ref:hover,.explain .nav .src button.ref[aria-expanded=true]{color:#2F5FA8;background:rgba(47,95,168,.1)}
+.explain button.ref.evc{font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:2px 8px;white-space:nowrap;line-height:1.3}
+.explain button.ref.evc:hover,.explain button.ref.evc[aria-expanded=true]{border-color:#2F5FA8;color:#2F5FA8;background:#fff}
+.explain .ev{margin:10px 0 0}

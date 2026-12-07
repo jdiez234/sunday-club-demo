@@ -103,7 +103,7 @@ svg.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
       <button class="role" data-role="newcomer"><span class="av" style="background:var(--sky)">N</span><span><b>Newcomer</b><span>gibt <i>Neugier, Perspektiven</i> · bekommt <i>Zugang, Zugehörigkeit</i></span></span></button>
       <button class="role" data-role="local"><span class="av" style="background:var(--gold)">L</span><span><b>Local Host</b><span>gibt <i>Insider-Tipps, Sonntage</i> · bekommt <i>internationale Kontakte</i></span></span></button>
       <button class="role" data-role="partner"><span class="av" style="background:var(--cream-2)">P</span><span><b>Partner</b><span>gibt <i>Ort, Rabatt, Programm</i> · bekommt <i>neue Gäste</i></span></span></button>
-      <div class="agenote">Mitglieder 18–35 · Partner kooperieren, sind keine Mitglieder <span class="src">· SA F10–11</span></div>
+      <div class="agenote">Mitglieder 18–35 · Partner kooperieren, sind keine Mitglieder <span class="src">· SA F8–9 · VL04.1 F28</span></div>
     </div>
     <div class="north">
       <div class="kick">Unser Ziel</div>
@@ -147,6 +147,7 @@ svg.edges{position:absolute;inset:0;width:100%;height:100%;overflow:visible;poin
 
 <script src="assets/data.js"></script>
 <script src="assets/sc.js"></script>
+<script src="assets/refs.js"></script>
 <script src="assets/blocks.js"></script>
 <script>
 SC.header("index.html");
@@ -206,7 +207,7 @@ function openNode(id){
   const n = SC.nodes[id];
   SC.openDrawer(`<div class="kick">${esc(n.kicker)}</div><h2>${esc(n.label)}</h2>
     <p class="what">${esc(n.what)}</p>${SC.rowsHTML(n)}
-    <p class="src">Quelle: ${esc(n.src)}</p>
+    <p class="src">Quelle: ${esc(n.src)}</p>${SC.ev("n:"+id)}
     ${SC.conceptsHTML(n.concepts)}
     ${n.demo?`<a class="go" href="${n.demo}">Im Demo ansehen ›</a>`:""}`);
 }
@@ -218,7 +219,7 @@ document.getElementById("ringlab").addEventListener("click",()=>{
       <div class="row o"><b>Handlung</b><span>Zusage per Klick in der Umfrage, „Wer kommt mit?“</span></div>
       <div class="row t"><b>Belohnung</b><span>Variabel: jedes Mal neue Leute und Orte</span></div>
       <div class="row m"><b>Investment</b><span>Fotos und Tipps teilen, Sonntage organisieren, später Local Host werden</span></div>
-    </div><p class="src">Quelle: KP S. 16 · SA F16</p>${SC.conceptsHTML(["hook","fogg","ethics"])}`);
+    </div><p class="src">Quelle: KP S. 16 · SA F11</p>${SC.ev("ring")}${SC.conceptsHTML(["hook","fogg","ethics"])}`);
 });
 
 /* Drawer: Rollen & Personas */
@@ -228,7 +229,7 @@ document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{
     <div class="rows"><div class="row o"><b>Gibt</b><span>${esc(r.gives)}</span></div><div class="row m"><b>Bekommt</b><span>${esc(r.gets)}</span></div></div>
     <h3 style="color:var(--red)">Personas</h3>
     ${r.personas.map(([n,q,src])=>`<div class="concept" style="border-color:var(--ink)"><div class="h"><strong>${esc(n)}</strong></div><p>${esc(q)}</p><p class="src">${esc(src)}</p></div>`).join("")}
-    <p class="src" style="margin-top:12px">Quelle: ${esc(r.src)}${b.dataset.role!=="partner"?" · Altersspanne 18–35 gemäss SA F10–11":""}</p>
+    <p class="src" style="margin-top:12px">Quelle: ${esc(r.src)}${b.dataset.role!=="partner"?" · Altersspanne 18–35 gemäss SA F8–9":""}</p>${SC.ev("r:"+b.dataset.role)}
     ${SC.conceptsHTML(["recip","mass"])}`);
 }));
 
