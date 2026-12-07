@@ -250,7 +250,7 @@ const QR = qr();
 function scrIG(){
   return status("19:42") + `<div class="igh"><span>sundayclub.sg</span><span>☰</span></div>
   <div class="scr"><div class="igp"><img src="${LOGO}" alt=""><div class="st"><div><b>84</b>posts</div><div><b>1’240</b>followers</div><div><b>96</b>following</div></div></div>
-  <div class="igbio"><b>Sunday Club</b><br><span class="cat">Non-profit community · St. Gallen</span><br>When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br>
+  <div class="igbio"><b>Sunday Club</b><br><span class="cat">Community · St. Gallen</span><br>When the shops close, we open up. ☀️<br>Locals share their Sunday with newcomers in St. Gallen.<br>
     <button class="iglink${tapIf(E.cur().id==="ig")}" data-act="ig">${SC.ctag(["fogg"],"top:-24px;right:auto;left:0",{left:true})}🔗 Get event updates · Big Sunday</button></div>
   <div class="iggrid">${[["var(--red)","#fff","THIS SUNDAY: 3 IDEAS"],["var(--gold)","var(--ink)","WORD OF THE WEEK: ZMORGE"],["var(--sky)","var(--ink)","HOW TO JOIN"],["var(--ink)","var(--cream)","MY FIRST SUNDAY"],["var(--cream)","var(--ink)","SUNDAY IN PICTURES"],["var(--red)","#fff","BIG SUNDAY · NEXT DATE"]].map(([b,c,t])=>`<div style="background:${b};color:${c}">${t}</div>`).join("")}</div></div>`;
 }
@@ -299,9 +299,9 @@ function scrFrog(){
       <p class="demo-note">Demo: Es wird nichts gebucht oder bezahlt.</p></div>`;
   return status("18:03") + `<div class="url">🔒 <b>eventfrog.ch</b>/sunday-club</div><div class="scr ef">
     <div class="hero">EVENT REGISTRATION · EVENTFROG</div><div class="in">
-    <h5>${BIG.title}</h5><div class="meta">📅 ${BIG.when}<br>📍 ${BIG.where}<br>Organised by Sunday Club · non-profit</div>
+    <h5>${BIG.title}</h5><div class="meta">📅 ${BIG.when}<br>📍 ${BIG.where}<br>Organised by Sunday Club</div>
     <div class="going">${SC.ctag(["proof"],"top:-14px;right:0")}<i><span style="background:#D35400;margin-left:0">L</span><span style="background:#C0392B">A</span><span style="background:#2F5FA8">J</span></i>Lena, Aiko and 16 others are going</div>
-    <div class="tk"><div><b>Big Sunday ticket</b><small>Free registration · non-profit</small></div><b>CHF 0</b></div>
+    <div class="tk"><div><b>Big Sunday ticket</b><small>By the community, for the community</small></div><b>CHF 0</b></div>
     <div class="fld">Name <span>Daniel S.</span></div><div class="fld">Email <span>daniel@example.com</span></div>
     <button class="btnr${tapIf(E.cur().id==="frog")}" data-act="frog">Register</button></div></div>`;
 }

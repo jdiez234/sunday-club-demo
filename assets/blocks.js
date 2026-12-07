@@ -28,7 +28,7 @@
         tbl(["Kennzahl", "Wert", "Quelle"], [
           ["Austauschstudierende HSG", "ca. 350 pro Semester (700 pro Jahr)", "SA F6 (Universität St. Gallen 2023)"],
           ["Zuzüge Stadt St. Gallen 2025", "8’688 Personen, netto +1’064 aus dem Ausland", "SA F6 (Stadt St. Gallen 2026)"],
-          ["Erreichbare Interessierte (Herleitung)", "rund 400 (Spanne 290–450)", "SA F8–9, F49"],
+          ["Erreichbare Interessierte (Herleitung)", "rund 400: 350 × 62 % ≈ 220 Newcomer (InterNations 2024) + rund 200 HSG-Buddys (Universität St. Gallen 2025)", "SA F8–9, F49"],
           ["Kritische Masse (Rogers 20–25 %)", "80–100 Mitglieder", "SA F8–9, F49"],
           ["Beteiligungsmodelle", "90-9-1 (Nielsen) · 70-20-10 · kleine Communitys: ca. 23 % Kern, 10 % gelegentlich, 67 % Lurker – also 18–23 Aktive (Higher Logic 2020, Communitys < 5’000)", "SA F8–9, F49"],
           ["Start-Kern", "10 Locals aus dem Umfeld des Core Teams + 20 vorbereitete Tipps", "KP S. 16"]]) +
@@ -65,7 +65,7 @@
     start: {
       t: "Start & Cold Start", k: "So kommt die Community in Gang", q: "VL04.3 F15, F19",
       html: () => tbl(["Phase", "Was passiert", "Quelle"], [
-          ["1 · Awareness (Pre-Launch)", "10 Locals aus dem Umfeld des Core Teams gewinnen, 20 Tipps vorproduzieren, Instagram aufbauen, Treffpunkt und Route festlegen, ESN und International Office als Multiplikatoren", "KP S. 16 · SA F34, F55"],
+          ["1 · Awareness (Pre-Launch)", "10 Locals aus dem Umfeld des Core Teams gewinnen, 20 Tipps vorproduzieren, Instagram aufbauen, Treffpunkt und Route festlegen, SHSG-Buddy-System und International Office als Multiplikatoren", "KP S. 16 · SA F34, F55"],
           ["2 · Connect (Launch Sunday = erster Big Sunday)", "In der Welcome Week, 10:30–14:00: Treffpunkt unter der Uhr am Bahnhof, Spaziergang in Kleingruppen zu den Drei Weieren, Zmorge-Picknick mit Zopf, Vorstellung und QR-Code → WhatsApp-Community, Gruppenfoto. 40 Plätze über Eventfrog, 5 CHF für Welcome Drink und Snacks; noch ohne Partner, kostendeckend", "SA F34, F55"],
           ["3 · Activate (erste Wochen)", "Erster Drop am folgenden Samstag; das Core Team stösst in den ersten vier Wochen die Sonntage selbst an, bis Members übernehmen; nach einem Monat der nächste Big Sunday", "KP S. 16 · SA F34, F55"],
           ["Ziel", "Jeden Sonntag mindestens ein Treffen ohne das Core Team", "SA F40"]]) +
@@ -139,7 +139,7 @@
           ["Mitgliedschaft", "Bewusst kein Mitgliederbeitrag", "nicht vorgesehen"],
           ["Affiliate, Crowdfunding, Werbung", "Zu wenig Volumen, schadet dem Vertrauen", "nicht vorgesehen"]]) +
         `<p class="src" style="margin:6px 0 0">Quelle: SA F57–58</p><h3 class="bh">Marketing</h3>` + ul([
-          ["Owned: Instagram, WhatsApp, Drop · Shared: Fotos und Empfehlungen der Members · Earned: ESN, International Office · Paid: bewusst keine", "SA F56"],
+          ["Owned: Instagram, WhatsApp, Drop · Shared: Fotos und Empfehlungen der Members · Earned: SHSG-Buddy-System, International Office · Paid: bewusst keine", "SA F56"],
           ["Local Hosts, Locals und Alumni als glaubwürdige Meinungsführer (Two-Step-Flow)", "SA F56"],
           ["Partnerangebote werden gekennzeichnet", "SA F18"]]),
       concepts: ["brand", "recip"]
