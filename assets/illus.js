@@ -1,4 +1,4 @@
-/* Illustrationen als Platzhalter für echte Fotos (Bildwelt: echte Sonntage, SA F29) */
+/* Illustrationen als Platzhalter für echte Fotos (Bildwelt: echte Sonntage, SA F31) */
 SC.illus = {
   zmorge: `<svg aria-hidden="true" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="300" fill="#F2B230"/>
     <rect x="0" y="170" width="300" height="130" fill="#B8170F"/><rect x="0" y="170" width="300" height="12" fill="#16213E" opacity=".15"/>

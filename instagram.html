@@ -162,7 +162,7 @@
 SC.header("instagram.html");
 const esc = SC.esc;
 
-/* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) · Formate SA F30 (My First Sunday, Swiss Sunday Explained, Sunday in Pictures, Perspektivwechsel) */
+/* Kacheln: Pitch S. 8 (übersetzt, Entscheidung 06.12.2026) · Formate SA F54 (My First Sunday, Swiss Sunday Explained, Sunday in Pictures, Perspektivwechsel) */
 const tile = (cls, tk, h, p, extra) => `<div class="tile ${cls}"><span class="tk">${tk}</span><h3>${h}</h3>${extra||""}${p?`<p>${p}</p>`:""}</div>`;
 const photo = k => `<div class="tile photo">${SC.illus[k].replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}</div>`;
 const T = {
@@ -198,7 +198,7 @@ const POSTS = {
 };
 const GRID = [["drop1","drop"],["drop2","drop"],["olma","olma"],["pics","pics"],["first1","first"],["exp1","explained"],["two1","two"],["hosts","hosts"],["drop3","drop"]];
 
-/* Highlights (SA F30: Pull über Highlights; Interaktion über Umfragen und Fragen in Stories, VL02 F65) */
+/* Highlights (SA F54: Pull über Highlights; Interaktion über Umfragen und Fragen in Stories, VL02 F65) */
 const STORY = {
   explained: {n:"Swiss Sunday Explained", cc:["storytelling"], frames:[
     {cls:"sky", tk:"SWISS SUNDAY EXPLAINED", h:"Why is everything closed on Sunday?", poll:{q:"Did this surprise you on your first Sunday?", o:["Yes! 😮","Not really"], pct:[81,19]}},
@@ -214,7 +214,7 @@ const STORY = {
     {img:"group", cap:"Big Sunday in the Welcome Week.", small:"SUNDAY CLUB · ST. GALLEN"}]},
   voices: {n:"Voices", cc:["proof"], frames:[
     {cls:"sky", tk:"VOICES · MATEO, SPAIN", h:"“I came alone. I left with plans for next Sunday.”", p:"Exchange student · joined at the Big Sunday in the Welcome Week."},
-    {cls:"gold", tk:"VOICES · AIKO, JAPAN", h:"“My first question got an answer in five minutes – and an invite to Zmorge.”", p:"Master's student · mostly reads along."},
+    {cls:"gold", tk:"VOICES · AIKO, JAPAN", h:"“My first question got an answer in five minutes – and an invite to Zmorge.”", p:"Master's student · joins now and then."},
     {cls:"cream", tk:"VOICES · SOFIA, ITALY", h:"“A few weeks in, I hosted my first Zmorge.”", p:"Exchange student · organised her own Community Sunday."},
     {cls:"red", tk:"VOICES · YOUR TURN", h:"Share your Sunday story.", p:"Reply to “My First Sunday” – we only post it with your consent."}]},
   involved: {n:"Get Involved", cc:["roles"], frames:[
@@ -238,7 +238,7 @@ const STEPS = [
     member:"Mateo sieht den Drop-Post und blättert durch die Karten.",
     others:"Auch Follower ohne Mitgliedschaft sehen die Tipps. Der Weg in die Community führt über den Big Sunday.",
     team:"Zeigt den Drop öffentlich als Schaufenster. Umfrage und Verabredung laufen privat in WhatsApp.",
-    src:"Pitch S. 7, 8, 10 · SA F22, F24–25",
+    src:"Pitch S. 7, 8, 10 · SA F25, F37, F52",
     enter(){ S.view="feed"; S.postTop="drop"; S.ps.drop=0; S.time="18:00"; },
     async complete(live){ S.ps.drop=2; } },
   { id:"profile", hint:"Öffne das Profil (Name über dem Post), dann das Highlight „Give & Take“ und tippe dich durch die drei Karten.", expect:"hl-give",
@@ -261,7 +261,7 @@ const STEPS = [
     member:"Mateo öffnet das Highlight und stimmt in der Story-Umfrage ab.",
     others:"Auch Follower ohne Mitgliedschaft lernen mit: Wissen über Schweizer Sonntage ist frei zugänglich. Lena erklärt als Local.",
     team:"Lässt Locals Rituale erklären (informatives Storytelling) und nutzt Umfragen in Stories für Interaktion.",
-    concepts:["storytelling","soc"], src:"SA F5, F30 · VL02 F49–52, F65", tags:[],
+    concepts:["storytelling","soc"], src:"SA F5, F54 · VL02 F49–52, F65", tags:[],
     hint:"Öffne im Profil das Highlight „Swiss Sunday Explained“ und stimme in der Umfrage ab.", expect:"story-poll",
     doneText:"Push, Pull, Interaktion: Das Highlight bleibt zum Nachschlagen, die Umfrage lädt zum Mitmachen ein.",
     enter(){ S.view="profile"; S.story=null; S.sheet=null; S.time="20:15"; S.day="Thu"; S.spoll=null; },
@@ -271,7 +271,7 @@ const STEPS = [
     member:"Mateo antwortet auf die Frage in der Story und erzählt in drei Sätzen seinen ersten Sonntag.",
     others:"Andere Newcomer sehen: Allen ging es am Anfang gleich. Das senkt die Einstiegshürde.",
     team:"Sammelt die Geschichten und macht mit Zustimmung den nächsten „My First Sunday“-Beitrag daraus – bewusst mit Mitgliedern aus vielen Ländern.",
-    concepts:["storytelling","ikea"], src:"SA F30 (emotionales Storytelling) · VL02 F65", tags:["wieder"],
+    concepts:["storytelling","ikea"], src:"SA F54 (emotionales Storytelling) · VL02 F65", tags:["wieder"],
     hint:"Öffne das Highlight „My First Sunday“, tippe bis zur letzten Karte und sende die vorbereitete Antwort.", expect:"story-reply",
     doneText:"Aus Mateos Antwort kann der nächste Beitrag werden – nur mit seiner Zustimmung.",
     enter(){ S.view="profile"; S.story=null; S.sheet=null; S.time="21:00"; S.replied=false; },
